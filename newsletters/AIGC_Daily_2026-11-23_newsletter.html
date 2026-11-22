@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-11-23">
+    <title>AIGC Daily #744 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-11-23 星期一</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/" target="_blank" rel="noopener noreferrer">OpenAI首席科学家谈如何限制人工智能发展</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI首席科学家就AI发展限速提出方案，强调必须先统一模型进步速度的衡量方式。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.google.com/url?opi=89978449\&q=CAESpAEBxCJF15ySDrP4VI9d10s3XrwAGX0zlynKrNsBtkqTOf3XomoDZ8sveJKmejDWAbjS0ncJLykxwG2QlmDKZDAjvyzyIPknQMv3HosJErjUP_e96S8t_4p7n5T0OhlsWM9lH5tOCm1TuNEBRxtPOW3NX5tnhzouTIG0NsGb2zT6ByykfDoA8lwaHPpKZgW0HDNnGkgnJksWxTOFMqtFOFPl3YLywQ\&sa=U\&uoh=3\&ved=2ahUKEwiF3-291pyYAxXXlYkEHdsuEEgQxfQBegQIBBAC\&usg=AOvVaw384mnyJ2lPzsclwkhFE82d" target="_blank" rel="noopener noreferrer">开放权重 AI 与开源 AI：4 个模型，4 种许可证</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google发布开放权重与开源AI对比报告，解析Kimi、Mistral、Qwen、DeepSeek的许可和性能。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://openai.com/index/perplexity-and-intelligence" target="_blank" rel="noopener noreferrer">困惑度与智能</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI发文探讨用困惑度衡量模型能力，为开发者评估新兴能力提供统一方法。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/" target="_blank" rel="noopener noreferrer">Google Duplex 如何演进，如今还可在 Gemini 中代你致电商家</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 研究团队复盘了 Duplex 的进化路径：从最初替用户打电话预约餐厅、剪发师，到如今这项能力被装进 Gemini，角色也从“会打电话的助手”变成能代用户联系商家的代理。用户交代目标后，Agent 可以围绕预约时间、服务细节等与商家沟通，并把结果带回对话。<br><br>真正值得看的是交互入口变了。过去 AI 往往停在“给建议”或“替你操作自家 App”，Duplex 则跨到现实商业流程中，替用户面对另一个组织、另一个人的等待、确认甚至拒绝。这让 AI 从内容工具更接近真正的事务代理，也把责任问题推到台前：是谁授权拨出电话？商家如何识别代理身份？信息出错或预约失败又该由谁兜底？</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-radar-issue-977-last" target="_blank" rel="noopener noreferrer">Sequence Radar 第977期：AI 上周回顾：机器人欣欣向荣，股东们需要缓口气。</a>
+                    </div>
+                </div>
+                <p class="article-summary">这期 Radar 的核心，不是再罗列机器人融资或新产品，而是追问：当机器人开始走出实验室，AI 的下一阶段究竟是「更会演示」，还是已经能稳定承担真实任务？标题「The Robots Are Thriving. The Shareholders Need a Minute.」把技术进展与商业预期放在同一张天平上，指向具身智能最难的一段路——从能力展示到可靠部署。<br><br>文章对机器人进展的观察，也提醒读者将其视作完整的 Agent 系统：感知、规划、动作与失败恢复必须形成闭环，模型能力只是其中一环；环境噪声、任务长尾、安全边界和运营成本，最终决定 demo 能否变成产品。与此同时，资本市场对未来的定价越来越快，工程兑现却需要时间，这两条曲线并不会自动重合。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.intoai.pub/p/reduce-llm-costs" target="_blank" rel="noopener noreferrer">降低 LLM 成本和 AI 账单的 10 种方法</a>
+                    </div>
+                </div>
+                <p class="article-summary">很多团队谈 LLM 降本，第一反应是换便宜模型；这篇文章更值得看的点，是它把成本当成一套系统工程来处理。十种方法横跨 Prompt caching、Semantic caching、Model routing、Distillation 等层级：有的减少重复 token，有的避免相似请求重复计算，有的把任务分级，有的用小模型承接大部分流量。<br><br>其中最关键的并非某个配置技巧，而是先区分「上下文复用」和「语义复用」。Prompt caching 依赖稳定前缀，适合固定 system prompt、工具说明与知识材料；Semantic cache 依据相似度命中请求，节省空间更大，却必须设置阈值、版本与失效机制，否则省下的钱可能变成错误答案的代价。Model routing 也不是越便宜越好，而是以质量门槛决定模型，让复杂任务升级、简单任务降级，并在失败时回退。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2124595818623582612" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Weird! OpenAI is talking about safety when their models are losing traction<br><br>I don’t think anyone has upgraded 6.2 Sol or Astra</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/GaryMarcus/status/2124576623102251367" target="_blank" rel="noopener noreferrer">Gary Marcus</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Levent Alpöge has solved the Riemann Hypothesis with help of Claude! What does it mean?<br><br>New free newsletter at  &lt;https://t.co/kBCrtdjbaL&gt;&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/RayDalio/status/2124533368809513170" target="_blank" rel="noopener noreferrer">Ray Dalio</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;When I refer to your “ego barrier,” I’m referring to your subliminal defense mechanisms that make it hard for you to accept your mistakes and weaknesses.<br><br>Your deepest-seated needs and fears--such as the need to be loved and the fear of losing love, the need to survive and the fear of not surviving, the need to be important and the fear of not mattering--reside in primitive parts of your brain such as the amygdala, which are structures in your temporal lobe that process emotions. #principl...</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="http://arxiv.org/abs/2611.26624v1" target="_blank" rel="noopener noreferrer">PlayCraft：从智能体游玩体验中设计引人入胜的游戏</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出PlayCraft自动化框架，利用视觉型玩家智能体反复试玩，并从屏幕观察、交互过程与失败反馈中提取详细体验，据此迭代修改初始游戏。框架采用“游玩—创作”交替闭环，把提升游戏可玩性和玩家掌握感转化为可持续的自动设计优化机制，从而减少人工试玩、评测及参数调优成本。<br><br>**与AI Agent的关联**: 该工作让视觉Agent同时充当玩家、评测者与设计反馈源，打通感知、决策、行动和迭代规划闭环，对自动关卡生成、游戏平衡测试及基于体验的Agent评测均有直接价值，也展示了智能体通过环境经验持续改进作品的实用路径。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener noreferrer">google-labs-code/stitch-skills</a>
+                    </div>
+                </div>
+                <p class="article-summary">⭐ 11.9K<br><br>用 Google Stitch 做完原型，还要给编码 Agent 解释设计规范。google-labs-code/stitch-skills 提供 Stitch MCP Server 的 Agent Skills 与 plugins，覆盖设计与构建。项目以 TypeScript 实现，遵循 Agent Skills 开放标准，兼容 Codex、Gemini CLI、Claude Code；Codex 可安装。亮点不是另造平台；借助可复用 Skill，Agent 调用 Stitch，跨工具迁移更省心，比零散提示词轻量。打通创意到可运行界面的流程，这套 11.9K Stars 项目值得收藏。</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-11-23 07:07:20</p>
+        </footer>
+    </div>
+</body>
+
+</html>
