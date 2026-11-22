@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-11-22">
+    <title>AIGC Daily #742 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-11-22 星期日</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/podcast/1038701/anthropic-ipo-ai-safety-openai-nvidia-structure" target="_blank" rel="noopener noreferrer">Anthropic 有能力把安全放在首位吗？</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic于周四登陆纳斯达克，Claude开发商正式进入公开市场，估值与盈利能力引发关注。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.leiphone.com/category/yanxishe/zjw3hyGGqzhBaPj7.html" target="_blank" rel="noopener noreferrer">当 Kling Image 4.0 自己出设计方案，生图的门槛又变了！</a>
+                    </div>
+                </div>
+                <p class="article-summary">可灵发布Kling Image 4.0，支持自主生成设计方案，进一步降低专业图像创作门槛。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.google.com/url?opi=89978449&q=CAEShQEBxCJF1zf3RcpuCUl_idX14Q-Ps4UVmHf1GtWqgeHWVjh7lNxNduKDja6BmViC4dEt7O63_2gW6AAJPByr_tC38yccF618FQTHyxhr4HVuctrT5i1BMIC9ObVakasefNFSymJ-tPaO9cWgq_uQ8NC6tAx1GncnJinAqlE2o69-oxyUfb6O&sa=U&uoh=3&ved=2ahUKEwji2bPPsJqYAxUwDkQIHTmiBAIQxfQBegQIBhAC&usg=AOvVaw2Gz8bFPXXCrczxEVZVfi_M" target="_blank" rel="noopener noreferrer">Amazon揭露以LiteLLM、Dify等应用为目标、旨在窃取API密钥的AI代理攻击活动</a>
+                    </div>
+                </div>
+                <p class="article-summary">亚马逊披露针对LiteLLM、Dify等应用的恶意AI代理活动，攻击者试图窃取API密钥。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/" target="_blank" rel="noopener noreferrer">Google Duplex 如何演进，如今可在 Gemini 中代你致电商家</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 的最新研究梳理了 Duplex 的一次关键进化：它不再只负责在对话里回答或订餐，而是借助 Gemini 主动替用户联系商家、完成询问与预约，并把结果带回日常交互。换句话说，助手开始跨过“给建议”这条线，进入真实世界替人办事；价值不只是少打几个电话，而是把多轮沟通、等待和反复确认压缩成一次委托。<br><br>这类能力比普通聊天机器人更接近我们想象中的 agent。打电话意味着它要理解商家话术、处理临时变化，还要在权限范围内代表用户作出承诺，因此 Google 的探索不只是模型能力升级，也是代理安全边界的测试：哪些信息可以自动透露，何时必须二次确认，商家是否知道自己在与 AI 交谈，失败或误订又由谁负责，都会被推到台前。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/linear-scaling/" target="_blank" rel="noopener noreferrer">将 Linear 的 GTM 业务扩展至 1 亿美元 ARR——首席运营官 Cristina Cordova</a>
+                    </div>
+                </div>
+                <p class="article-summary">Linear 的 GTM 为什么能在缺少传统 SDR、FDE 力量的情况下，把 ARR 推向 1 亿美元？Cristina Cordova 复盘的不是一份“AI 提效”清单，而是一场围绕 Agent 重构收入与支持体系的实验：超过一半工单已由 Agent 写入，AI 预算也成了增长机器的重要燃料。<br><br>文章最有价值的地方，是把 Agent 从演示功能拉回商业现实。企业并非只为“更聪明的界面”付费，而是为可衡量的工单消化、需求反馈与销售杠杆付费。由此，Linear 面对的问题不再是“要不要上 AI”，而是怎样让 Agent 参与产品发现问题、缩短服务链路，同时控制自治成本、可靠性风险与企业采购摩擦。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.lennysnewsletter.com/p/community-wisdom-handling-context" target="_blank" rel="noopener noreferrer">🧠 社区智慧：如何应对使用多个智能体时的上下文切换、如何为 AI 生成的设计方案提供反馈、如何让 AI 写得更不像 AI，以及产品经理为何不分享自己真正在做什么</a>
+                    </div>
+                </div>
+                <p class="article-summary">当 Agent 从单次问答变成长期协作者，真正棘手的往往不是模型聪不聪明，而是多个 Agent 如何切换上下文、怎样交接，以及人该如何纠正它们。Lenny’s Newsletter 的「Community Wisdom 306」汇集产品与设计一线经验，把这些平时难公开的协作细节当作主角：多 Agent 的 context switching、对 AI 生成设计的反馈、让输出少一点“AI 味”，以及 PM 为什么不公开自己真正的工作。<br><br>其中最值得读的并非某个工具技巧，而是它对“协作”的重新定义。多个 Agent 并行并不天然等于效率：若任务边界、共享记忆、状态归属和人工升级机制不清，切换上下文只会制造重复劳动与信息损耗。反馈 AI 设计也不能止于点赞或改稿，而要建立可执行的评价标准；“少写得像 AI”则触及品牌声音、作者意图与信任。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/ClementDelangue/status/2124176756751945911" target="_blank" rel="noopener noreferrer">clem 🤗</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;American researchers, startups, nonprofits, government, students and hobbyists overwhelmingly benefit from open-source AI, wherever it comes from.<br><br>The best response to Chinese open-source AI isn’t to ban it, it’s to build more American open-source AI! 🇺🇸</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/a16z/status/2124216383106166944" target="_blank" rel="noopener noreferrer">a16z</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;a16z&#39;s Moses Sternstein on why &quot;there is no Gen Z&quot;:<br><br>&quot;If you take Gen Z and you put them in a room of 99 other Gen Zs, 99 other millennials, 99 other Gen X, 99 other boomers, the odds of them finding a perfect match are almost the same. They actually have a slightly higher likelihood of matching with Gen X and boomers than they do with Gen Z.&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/GaryMarcus/status/2124171629517480239" target="_blank" rel="noopener noreferrer">Gary Marcus</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;at least now i understand where a lot of Noah’s statements are coming from.<br><br>his portfolio.&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener noreferrer">cathrynlavery/diagram-design</a>
+                    </div>
+                </div>
+                <p class="article-summary">⭐ 69.8K<br><br>做架构文档、README 或产品演示时，总被 Mermaid 的模板感和杂乱阴影拖累？diagram-design 是一个面向 AI 编程助手的图表设计 skill。执行 `npx skills add cathrynlavery/diagram-design` 即可在 Claude Code、Codex、Cursor 等工具中使用，让 AI 生成 51 类流程图、架构图，并按你的品牌风格设计。输出为单个自包含 HTML + SVG 文件，易于分享，也可导出 PNG/SVG。它还会约束版式、配色与细节，避开拥挤和千篇一律的 Mermaid 式套路；想快速做出干净、有辨识度的技术配图，很值得给团队试一试。</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-11-22 09:08:31</p>
+        </footer>
+    </div>
+</body>
+
+</html>
