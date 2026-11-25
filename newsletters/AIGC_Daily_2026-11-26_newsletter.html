@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-11-26">
+    <title>AIGC Daily #750 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-11-26 星期四</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/" target="_blank" rel="noopener noreferrer">OpenAI 表示，随着 Chat 与 Work 的整合，重度 ChatGPT 用户可能会更早触及使用上限。</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI将统一ChatGPT聊天与工作版用量计量，重度用户或更早触及使用上限。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/science/1042278/spacex-fcc-starmind-ai-space-data-centers" target="_blank" rel="noopener noreferrer">美国联邦通信委员会（FCC）批准SpaceX将最多100万颗数据中心卫星部署到太空的计划</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国联邦通信委员会批准SpaceX的Starmind计划，可部署最多100万颗AI数据中心卫星。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/" target="_blank" rel="noopener noreferrer">据报道，亚马逊和Meta正就解除对AI智能体Muse的封锁展开谈判</a>
+                    </div>
+                </div>
+                <p class="article-summary">亚马逊与Meta据报正磋商解除对AI购物代理Muse长达两个月的封锁。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/tech/1042071/meta-amazon-muse-ai-shopping-discussions" target="_blank" rel="noopener noreferrer">据报道，亚马逊正洽谈解除对 Muse AI 的购物封禁</a>
+                    </div>
+                </div>
+                <p class="article-summary">据 The Verge 援引 Fortune 报道，Amazon 已就解除对 Meta AI 购物代理 Muse 的封锁展开谈判，讨论核心是允许 Muse 进入 Amazon 商城，替用户挑选商品并推进交易。这仍是磋商而非已经上线，但信号很明确：过去 AI 购物助手多被挡在平台门外；现在，头部平台开始考虑把购买入口和成交场景交给模型代理。<br><br>如果协议落地，购物助手的竞争会从“谁推荐得更好”进入“谁能安全地完成支付、退货和售后”。Amazon 会获得大量带着明确购买意图的流量，但也要处理账号授权、佣金分成、广告标注以及消费者数据边界等问题。更微妙的是，Amazon 自己也布局 AI 购物能力，开放平台与守住入口之间存在天然张力。我更愿意把它看作 agentic commerce 的一次关键试探：真正的门槛不是会点按钮，而是出了问题谁负责。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/" target="_blank" rel="noopener noreferrer">标普全球评级考虑因公司治理及“关键人物”风险下调英伟达信用评级</a>
+                    </div>
+                </div>
+                <p class="article-summary">S&amp;P 正考虑将英伟达的信用评级下调至 AA-，也就是第四高等级。触发因素不是眼前的芯片订单，而是治理结构和“关键人物”风险。作为创始人兼 CEO，Jensen Huang 既是英伟达技术方向和投资者信心的核心，也意味着市场会追问公司对关键决策者的依赖是否过高，以及董事会监督、权力制衡和资本配置能否跟上 AI 业务扩张。AA- 仍属极高档别，下调也不代表经营基本面突然恶化，但它会给长期资金释放一个罕见信号。<br><br>为什么值得盯？因为英伟达早已不只是股价最热的大型科技公司，也是全球 AI 算力扩张的重要支点。当评级机构把治理质量与 AI 周期风险放进同一张表，市场评价正从“技术领先多少”转向“能否稳健管理规模、权力与资本承诺”。报道仍处于考虑阶段，不是最终决定。我更想看到后续披露给出可量化、可追踪的整改指标，否则评级变化很容易停在象征层面。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-learning-loop-issue-6a6" target="_blank" rel="noopener noreferrer">序列学习循环——第979期：过去一周的 AI：智能体正在学会这份工作</a>
+                    </div>
+                </div>
+                <p class="article-summary">这期 The Sequence 聚焦一个很具体、也很接近真实工作的命题：AI Agent 能否从一次次协作与执行经验中学会“把这份工作做好”，而不是每次都靠更强的基础模型临时应付。文章串起 Perplexity 与 Meta 的相关探索，拆解任务分解、工具调用、上下文记忆、结果复盘和多角色协作如何共同构成 learning loop。<br><br>最有价值的观点，是把 Agent 的“学习”从离线训练中区分出来：运行时经验只有被提炼成可复用的规则、记忆或工作 artifact，才会改善下一次任务；而多 Agent 的价值也不只是并行分工，更在于相互提供批判、验证与纠错信号。由此，评估不能只看单次答案，还要看系统能否识别失败、沉淀经验，并在新任务中减少重复犯错。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2125634822609465474" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Anthropic and OpenAI must release their internal models or be left behind<br><br>- Google has caught up
+- Grok and Meta are up next
+- open source models continue to get better
+- we need powerful models to defend against the constant, non-stop security attacks</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/ClementDelangue/status/2125693927735115943" target="_blank" rel="noopener noreferrer">clem 🤗</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;I&#39;ll be in Washington DC next week for #NVIDIAGTC to share with policymakers the importance of open-source AI (wherever it comes from). Who should I talk to?&quot;<br><br>**解读**: Clement Delangue 将赴华盛顿向政策制定者强调开源AI，尤其“不论来自哪里”。这说明开源阵营正从开发者社区走向政策协调，要在监管中保留创新空间，而不只是比拼模型能力。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/garrytan/status/2125580632814412155" target="_blank" rel="noopener noreferrer">Garry Tan</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;I think this clip of Nick Bostrom is quite under-appreciated<br><br>He inverts “if anyone builds it everyone dies” to “if nobody builds it everyone dies” and posits superintelligence as poised to extend lives to 1200 to 1400 years https://t.co/SYv676pPVQ&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/n8n-io/nod" target="_blank" rel="noopener noreferrer">n8n-io/nod</a>
+                    </div>
+                </div>
+                <p class="article-summary">⭐ 3.6K<br><br>如果你每天都要手动催发票、准备电话，或记得取消快到期的试用服务，n8n 团队推出的开源个人 Agent 项目 nod，很适合放在电脑里当“数字助理”。它不是只会回答问题的聊天机器人，而是能操作真实网站、替你推进任务的个人 Agent：追踪发票、准备通话和取消订阅都可交给它。nod 在本机运行，你可以自行选择所用模型；真正执行动作前会先询问确认，避免擅自操作。项目提供 macOS 与 Windows 桌面端，下载安装后即可使用。相比只给建议或封装 API 的同类工具，nod 把模型、网页操作、人工确认与本地运行结合起来，让 AI 真正代办事情，同时把隐私和最终控制权留给你。想把重复琐事交给一个可控的 Agent，这是个值得试试的新项目。</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-11-26 07:13:30</p>
+        </footer>
+    </div>
+</body>
+
+</html>
