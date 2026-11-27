@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-11-28">
+    <title>AIGC Daily #754 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-11-28 星期六</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.leiphone.com/category/industrynews/szJUnXEhChJQgJHZ.html" target="_blank" rel="noopener noreferrer">支付宝车载助手3.0发布，助力智能座舱打造下一代可靠可信生活服务</a>
+                    </div>
+                </div>
+                <p class="article-summary">支付宝发布AI原生车载智能体“支付宝车载助手3.0”，将停车、加油充电、外卖等生活服务接入智能座舱。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://36kr.com/p/4086249473534598?f=rss" target="_blank" rel="noopener noreferrer">威云创达CEO何金：一家图像传感器龙头，为什么下场做AI算力？</a>
+                    </div>
+                </div>
+                <p class="article-summary">思特威子公司威云创达发布AI训推一体机，旗舰款最高提供47.5 PFLOPS算力，支持大模型单机部署。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://digg.com/tech/yy0tyv7y" target="_blank" rel="noopener noreferrer">Avicena称，其无需激光器的AI芯片互连技术已筹集超过1亿美元——Digg</a>
+                    </div>
+                </div>
+                <p class="article-summary">AI芯片互连企业Avicena完成逾1亿美元融资，其LightBundle以微型LED替代激光器传输数据。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.leiphone.com/category/ai/iWUKWuRp4AmJ6dZE.html" target="_blank" rel="noopener noreferrer">Anthropic 放出 Claude Ship：内部 PR 合并量 3 个月翻倍，回滚比例下降超 40%</a>
+                    </div>
+                </div>
+                <p class="article-summary">据雷峰网报道，Anthropic 近日公开了 Claude Ship 及其内部应用数据：PR 合并量在 3 个月内翻倍，代码回滚比例下降超过 40%。比起又一张 benchmark 榜单，这两个数字更接近 AI 编程真正的考题——不是模型能不能补全一段代码，而是改动能否顺利进入生产环境。<br><br>Claude Ship 将 Claude 引入从生成、评审到提交和合并的研发链路，释放的信号很明确：AI 编程的竞争正在从“单点写代码”转向“端到端交付”。当 PR 数量上升、回滚反而减少，意味着模型输出至少在内部流程里变得更可用了。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/tech/1041801/android-intelligence-create-my-widget-gemini" target="_blank" rel="noopener noreferrer">Android 的 DIY 小部件颇有点“氛围编程”的乐趣</a>
+                    </div>
+                </div>
+                <p class="article-summary">The Verge 体验了 Android 新的 DIY widget 玩法，核心是借助 Gemini 打造“Create My Widget”：用户不再需要手写代码，只要描述需求，就能生成放在主屏或信息流里的个人小组件。报道以实时公交到站提醒为例，这类过去往往要单独开发 App 的小工具，如今更接近一句话生成。<br><br>它的重要性不只在于 vibe coding 又多了一个场景。Widget 是用户每天反复看到、又不必专门打开的界面，天然适合由 AI 定制：每个人都可以拥有只为自己的通勤、天气或待办准备的信息面板。Google 一旦把这种能力塞进 Android 的系统级入口，分发优势会比独立 AI 编程工具更直接。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/" target="_blank" rel="noopener noreferrer">深入 AI 训练数据市场——Gabe Greenberg，G2i</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇长文追问一个常被“更多数据”口号遮住的问题：前沿实验室究竟怎样为训练数据定价、谈判，并决定哪些数据值得长期独占。它以G2i创始人Gabe Greenberg的视角，拆解独家授权与非独家出售之间的收益差异，也解释了小型试单如何成为更大采购的前奏。<br><br>最有价值的部分，是把数据采购还原成一项组合与风险管理决策。实验室既会比较数据质量、可训练性、授权范围和替代来源，也会评估购买后能否保留排他性；同一批数据若只有一家能拿到，就可能支撑溢价，若多家都能买，则价格必须反映共享价值。这解释了为何“数据越多越好”并不等于“数据越贵越好”，以及数据供应方为何需要先做小规模试验，再根据模型反馈扩大订单。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-robotics-issue-981-how" target="_blank" rel="noopener noreferrer">The Sequence 机器人专刊——第981期：NVIDIA Isaac 如何将练习转化为机器人技能</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章不是一份NVIDIA Isaac功能清单，而是在回答Physical AI最关键的一步：机器人怎样通过反复练习，把仿真中的经验变成现实世界可执行、可复用的技能。作者沿着虚拟环境、训练后的策略与部署后的控制闭环，解释Isaac如何推动机器人学习从单次演示走向持续迭代。<br><br>文章的价值在于把“练会一个动作”拆成完整链路：在虚拟世界里生成或扩充训练场景，让策略通过大量试错学习，再借助控制环把高层意图映射为连续动作，同时用现实反馈暴露仿真与物理世界之间的偏差。由此，机器人不再依赖为每个任务手工编写规则，而可以在训练、评估和部署之间形成更便宜的迭代循环；这正是AI Agent从数字环境走向具身执行时最缺的一段工程经验。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/fchollet/status/2126429852295463382" target="_blank" rel="noopener noreferrer">François Chollet</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;I appreciate automated theorem proving probably more than the average person, but the below is ridiculously ignorant -- pure engagement farming.<br><br>Somehow we&#39;re supposed to believe that the field of mathematics has made more progress in 2026 than in the 140 years prior... In reality our understanding of mathematics is nearly unchanged compared to 2025, while the 140 prior years saw the development of axiomatic set theory, category theory, algebraic topology, game theory, information theory,...</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/trq212/status/2126386932989210714" target="_blank" rel="noopener noreferrer">Thariq</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Models should be scored more like an RPG stat sheet than a leaderboard. https://t.co/dVkFqXXgNE&quot;<br><br>**解读**: Thariq 认为，模型评测不该只排一张总榜，而应像RPG属性表，分别展示推理、速度、成本、可靠性等维度。这样用户才能按任务选模型，榜单也更能反映真实能力差异。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/a16z/status/2126331346180276262" target="_blank" rel="noopener noreferrer">a16z</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Gavin Baker says Grok Bot feels like another ChatGPT moment because it turns hours of Claude Code work into seconds:<br><br>&quot;You see these 23-year-old kids and just the way they use AI, they&#39;re just fluent and native in it. I just feel like maybe in a way that no matter how hard I try, I will never be, and I&#39;m trying really hard.&quot;</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2611.33563" target="_blank" rel="noopener noreferrer">FIG-MAC：细粒度灵感图驱动的多智能体协作自动化科学假设生成</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 针对现有大模型科学假设生成中知识表示粗糙、非结构化上下文妨碍理解推理、协作机制不足等问题，FIG-MAC构建细粒度灵感图，将知识、证据及潜在关联结构化，并据此引导多个智能体分工探索、生成与筛选假设，形成可追溯的自动化科学发现流程。<br><br>**与AI Agent的关联**: 该工作把图结构化知识组织与多智能体分工结合，直接支撑Agent的上下文构建、记忆检索、协作推理和候选评估，对科研型自主智能体及知识密集型Agent应用具有方法论价值。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2611.33909" target="_blank" rel="noopener noreferrer">EGSE：面向医疗推理智能体的证据锚定技能演化</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 针对医疗推理Agent复用历史经验时出现的“答案正确但推理或工具调用有误”“合成建议缺乏来源支撑”等问题，EGSE提出证据锚定的技能演化机制：从历史轨迹提炼可复用技能，利用来源证据、执行反馈和失败经验持续评估、修正及扩充技能库，并提升跨病例诊断推理的稳定性与可审计性。<br><br>**与AI Agent的关联**: 该框架直接覆盖Agent的记忆复用、技能学习、工具选择和可验证推理等核心能力，并给出高风险医疗场景中的实践路径，其机制也可迁移到其他需要长期经验积累的专业智能体。</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-11-28 07:18:02</p>
+        </footer>
+    </div>
+</body>
+
+</html>
