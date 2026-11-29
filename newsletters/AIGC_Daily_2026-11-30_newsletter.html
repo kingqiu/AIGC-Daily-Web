@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-11-30">
+    <title>AIGC Daily #759 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-11-30 星期一</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week" target="_blank" rel="noopener noreferrer">黄仁勋定于本周赴美国国会作证</a>
+                    </div>
+                </div>
+                <p class="article-summary">英伟达CEO黄仁勋本周将赴美国国会两院作证，并接受众议院委员会闭门质询。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://36kr.com/newsflashes/4090940752460168?f=rss" target="_blank" rel="noopener noreferrer">英伟达支持的CoreWeave和Nebius面临被剔除纳斯达克100指数风险</a>
+                    </div>
+                </div>
+                <p class="article-summary">英伟达支持的新兴云服务商CoreWeave和Nebius面临被剔除纳斯达克100指数的风险。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" target="_blank" rel="noopener noreferrer">Rocket，一家与 Lovable 和 Replit 竞争的印度公司，正在停止运营。</a>
+                    </div>
+                </div>
+                <p class="article-summary">获多家机构支持的印度AI编程初创公司Rocket因融资取消、现金不足，将于12月底关闭。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-radar-982-last-week" target="_blank" rel="noopener noreferrer">《The Sequence Radar》第982期：AI 上周要闻：显然，Jensen 已成为一项系统要求。</a>
+                    </div>
+                </div>
+                <p class="article-summary">The Sequence 的本周雷达没有把注意力只放在某个新模型上，而是把三股力量放到同一张图里：Jensen Huang 回归，暗示算力与基础设施仍是 AI 竞争的中心；Sierra 和 ElevenLabs 则把 AI 推向客服、语音等具体业务，继续试探模型能力究竟能兑现成多高的商业估值；GLM-5.4 又提醒市场，智能本身正变得更便宜。<br><br>这组对照很有意思：一边是模型与智能价格下坠，另一边是掌握分发入口、产品体验和行业工作流的公司越来越贵。算力、模型、应用也不是简单的上下游关系，估值最终取决于谁能把便宜智能包装成可持续收入。读这篇的价值，是别再只用 benchmark 看待 AI 浪潮；真正决定下一阶段的，是成本曲线下降后，价值究竟留在模型公司、芯片公司，还是应用层。我的判断是，Jensen 暂时仍像一套“系统需求”，但护城河会逐渐从算力稀缺转向把 AI 变成生意。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do" target="_blank" rel="noopener noreferrer">编程已被解决——接下来我们该做什么？｜Simon Willison</a>
+                    </div>
+                </div>
+                <p class="article-summary">Simon Willison 给出的判断很直接：编程这件事，正在被 AI 吃掉最费时间的部分。标题“Coding is solved—now what do we do?”并不是说工程师从此消失，而是把问题从“代码怎么写”推向“需求怎么讲清、系统怎么设计、结果怎么验证”。当基础实现、调试和脚手架都能快速生成，真正稀缺的能力会转向拆解任务、理解上下文、审查边界，以及为最终结果负责。<br><br>这也是文章最值得读的地方：它没有停在模型又涨了多少分，而是追问当写代码近乎变便宜，工作流、团队分工和软件产品的价值判断该怎么重写。对正在拥抱 coding agent 的开发者来说，这比一份工具清单更重要——未来拉开差距的，可能不是谁提示词写得更花哨，而是谁能把模糊目标变成可验证、可维护、可交付的系统。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents" target="_blank" rel="noopener noreferrer">科学家在何处为 AI 智能体划定边界</a>
+                    </div>
+                </div>
+                <p class="article-summary">当 AI agents 开始检索文献、写代码、跑实验甚至生成假设，“科学家愿意把哪一部分工作交出去”就成了比 benchmark 更现实的问题。文章呈现科学家对 AI agent 参与科研流程的边界判断，核心不是争论机器能否替代人，而是明确什么环节可以授权、什么决定必须保留给人类。<br><br>它最有价值的地方，是拒绝“全自动或全禁止”的二元讨论，转而按任务的可验证性、错误成本、可逆性和责任归属来划线。适合代理的往往是信息整理、代码执行、候选方案生成等结果能被检查的环节；涉及研究问题设定、关键证据解释、实验伦理或不可逆操作的决策，则仍需要人类掌舵。文章还把透明度、过程留痕、人类复核和失败后的责任链，放在“最终答案看起来不错”之前，提醒人们评价科研 agent 不能只看结论，还要看它如何得到结论、哪里需要人类接管。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/fchollet/status/2127040033287008473" target="_blank" rel="noopener noreferrer">François Chollet</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;People on this site are so eager to have AI stomp all over them that it&#39;s making them say the most retarded shit imaginable.<br><br>It is not true that there was only ONE math problem solved between 1880 and 1900. That doesn&#39;t pass the faintest of smell tests, and just because you saw that number in a slop infograhic doesn&#39;t make it true.</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2127086778951577748" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;It&#39;s a HUGE tragedy that one of the leading labs, Anthropic, is actively lobbying against open-source<br><br>Without open-source AI, we will end up with a monopolistic AI lab with extremely serious and dystopian consequences</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/trq212/status/2127117052590891357" target="_blank" rel="noopener noreferrer">Thariq</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;videos like this but for explaining a legacy codebase&quot;<br><br>**解读**: Thariq 抛出一个产品设想：用生成式视频讲解遗留代码库。它点出了AI编程的新缺口——企业不只是要代码，还要把隐含业务知识交给新人；若视频能自动生成上手教程，知识传承可能成为比写代码更大的需求。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="http://arxiv.org/abs/2611.34818v1" target="_blank" rel="noopener noreferrer">可变团队规模与智能体损失情况下的多无人机数据采集深度强化学习</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 针对通信基础设施受限场景下多无人机协同采集无线传感器数据的问题，引入多智能体强化学习以学习去中心化协调策略，并针对团队规模动态变化和成员损失导致的策略失效，设计可适应不同编队配置的协调训练方案，提升数据覆盖效率、冗余性与任务韧性。<br><br>**与AI Agent的关联**: 该研究直接面向自主智能体与多智能体系统，其去中心化协作、动态组队和个体失效处理机制，可迁移到机器人车队、无人系统及其他资源受限的多智能体应用，具有明确的通用方法价值。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="http://arxiv.org/abs/2611.34813v1" target="_blank" rel="noopener noreferrer">用代码解决视觉：编程智能体比视频模型具有更强的视觉推理能力</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 论文直接比较生成视频执行视觉任务与编写代码进行视觉推理两条路径，评估编程智能体如何联合视觉感知、符号计算和代码工具执行来解答复杂视觉问题，并系统分析不同模型组合在准确性、稳定性及可验证性方面的差异。<br><br>**与AI Agent的关联**: 研究以编程智能体为核心工具使用者，直接关联代码生成、工具调用、规划执行与视觉推理，可为多模态智能体的架构设计、任务路由和可靠性评测提供依据，推动视觉任务转向可执行、可验证的求解过程。</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-11-30 07:15:42</p>
+        </footer>
+    </div>
+</body>
+
+</html>
