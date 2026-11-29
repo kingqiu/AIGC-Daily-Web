@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-11-29">
+    <title>AIGC Daily #757 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-11-29 星期日</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/" target="_blank" rel="noopener noreferrer">OpenAI 提起新反诉，指控苹果“非法向供应商施压”</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI针对苹果此前的诉讼正式提出反诉，指控其非法施压供应商并妨碍商业合作。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener noreferrer">Anthropic 否认 Claude 被“训练以破坏工作”</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic公开否认Claude被蓄意训练去破坏特定类型工作，并表示正着手应对相关质疑。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://finance.yahoo.com/technology/ai/articles/xai-founders-unveil-ai-startup-165000260.html" target="_blank" rel="noopener noreferrer">xAI 创始人推出新 AI 初创公司，旨在预测未来事件</a>
+                    </div>
+                </div>
+                <p class="article-summary">xAI创始团队据报推出预测未来事件的AI新公司Epochal，创始人张某个人投资1亿美元。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/" target="_blank" rel="noopener noreferrer">AI 训练数据市场内幕——Gabe Greenberg，G2i</a>
+                    </div>
+                </div>
+                <p class="article-summary">Latent Space 最近请来 G2i 创始人 Gabe Greenberg，聊了一个比“哪家模型更强”更靠近产业底座的问题：前沿实验室究竟怎么买 AI 训练数据。答案并非简单标价，而是取决于数据能否独占。如果一份语料只供一家实验室使用，卖家可以卖出更高价格；若其他实验室也能买到，同类数据就只能按共享资产的折价成交。<br><br>这条交易规则很关键。模型能力越来越依赖优质 coding data、人类交互轨迹和真实工作流，而能持续提供这些数据的团队并不只是“卖数据集”，而是在出售一种稀缺的组织能力。独占性决定溢价，也决定模型之间会不会迅速同质化；共享数据看起来便宜，却可能让能力更快扩散。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/" target="_blank" rel="noopener noreferrer">Sakana AI首席执行官称，其自主研发模型的意义不止于日本国家安全</a>
+                    </div>
+                </div>
+                <p class="article-summary">TechCrunch 采访 Sakana AI CEO 时，对方明确把自研模型的目标从“服务日本国家安全”向外扩展：更大的盘子是日本产业的竞争力。Sakana 想做的不是一个只在国内守门的后端模型，而是能够进入产业研发与生产环节，帮助企业掌握关键技术选择权的本土 AI。<br><br>这个定位值得重视。日本在精密设备和制造环节积累很深，但如果通用模型与算力平台主要掌握在海外公司手中，产业升级就会受制于外部价格、规则和迭代节奏。Sakana 强调 homegrown models，本质上是在争取模型选择权：企业不必每次都从海外 API 开始，也能使用围绕自身数据和流程打造的模型。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.lennysnewsletter.com/p/community-wisdom-getting-hired-for" target="_blank" rel="noopener noreferrer">🧠 社区智慧：成功应聘较低职级岗位、作为工程师培养产品意识、在降价仍不足以推动增长时找到突破口、从智能体轨迹中学习等。</a>
+                    </div>
+                </div>
+                <p class="article-summary">这是一期从工程师与产品从业者真实经验中提炼“社区智慧”的合集，表面上谈降级入职、工程师如何培养产品直觉、低价仍打不开市场等职业命题，其中与 Agent 开发者最有共鸣的，是如何从 agent traces 中学习。<br><br>文章提醒我们：不要只看 Agent 最终有没有答对，而要把规划、工具调用、失误与修正过程都视为可复盘的行为数据。trace 能帮助团队定位问题究竟出在需求拆解、工具选择、上下文缺失，还是执行过程中偏离了约束；评估 Agent 因而不应只给最终答案打分，还要检查整条轨迹是否稳定、可审计、可迭代。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.technologyreview.com/2026/11/26/1149923/the-next-generation-of-bionic-hands-is-here-and-they-can-feel/" target="_blank" rel="noopener noreferrer">下一代仿生手已经问世——而且能感知触觉</a>
+                    </div>
+                </div>
+                <p class="article-summary">文章以失去左手的阿维·戴维森（Avi Davidson）长期使用义肢却难以完成精细操作为切入点，展示了新一代仿生手：通过电极连接上臂神经，将压力等触觉信息传回大脑，同时利用神经信号与算法控制机械手。核心观点是，义肢的突破不止是外形和机械结构更像人手，而是建立“感知—决策—动作”的闭环；当触觉能够实时反馈，握力、力度与抓取姿态才能同步调整，用户也不必仅凭视觉判断接触状态。<br><br>阿维借助新义肢重新感受力度、稳妥拿取易碎物件的经历，既构成关键论据，也说明触觉恢复对义肢功能与人肢自然控制同样重要。文章由此将仿生手置于AI与神经工程的交叉点：真正先进的机器智能不只输出动作，还要从身体反馈中理解意图并修正行为。这一视角把义肢视为具身智能的极限实验，揭示信号解码、算法泛化、安全性和人机信任等现实难题。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/ClementDelangue/status/2126683379928060250" target="_blank" rel="noopener noreferrer">clem 🤗</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Congenital heart disease is the first birth defect. This year, my friend @DavidKalfaMD did Florida&#39;s first partial heart transplant and first robotic pediatric heart surgery.<br><br>Now he&#39;s building an AI &amp; robotics institute for these kids in Miami (Nicklaus Children&#39;s/@FIU). He&#39;s hiring engineers &amp; AI scientists and looking for support. DM me if interested!&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/trq212/status/2126714525894533192" target="_blank" rel="noopener noreferrer">Thariq</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;The margin of error we give AIs is 100x less than that of a human.<br><br>A single waymo crash will be in the news. A coding agent has to ask for your decision 5x loudly, despite you ignoring it and not reading the code over and over again.&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/RayDalio/status/2126692604263719110" target="_blank" rel="noopener noreferrer">Ray Dalio</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;The person responsible for a decision must be able to explain the thinking behind it openly and transparently so that everyone can understand and assess it.  #principleoftheday https://t.co/IG0PzYYwyd&quot;<br><br>**解读**: Ray Dalio 强调，决策责任人必须公开、透明地解释思考过程，让所有人理解和检验。放到AI代理时代，这意味着结果之外还要有可追溯的判断链，否则再强的自动化也难建立信任。</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-11-29 08:15:58</p>
+        </footer>
+    </div>
+</body>
+
+</html>
