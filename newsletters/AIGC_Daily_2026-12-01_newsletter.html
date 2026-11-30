@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-01">
+    <title>AIGC Daily #761 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-01 星期二</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit" target="_blank" rel="noopener noreferrer">OpenAI反诉苹果，指控其涉嫌窃取商业机密</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI在加州反诉苹果，指控其通过前员工窃取商业机密并阻碍竞争</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/" target="_blank" rel="noopener noreferrer">亚马逊推出 AI 原生文档、电子表格和演示文稿，挑战微软和谷歌</a>
+                    </div>
+                </div>
+                <p class="article-summary">亚马逊推出AI原生办公套件Docs、Sheets和Slides，智能体Quick可主动协助用户</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc" target="_blank" rel="noopener noreferrer">苹果正通过与多家新闻出版机构签订内容授权协议，提升 Siri 的 AI 回答质量</a>
+                    </div>
+                </div>
+                <p class="article-summary">苹果与多家新闻出版商达成商业合作，为Siri AI提供准确且实时的网络信息</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/" target="_blank" rel="noopener noreferrer">人工智能驱动的新化学发现为探索“外星科学”指明了方向</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 和 Molecule.one 联手，用 AI 找到了一种真正有商业化价值的化学反应——不是论文里好看但没人能做的分子，而是能进合成线、能卖出去的产物。这个结果的份量在于，它把“AI 能提出新分子”从演示推进到了“AI 能提出人也做得了、市场也买账的分子”。<br><br>更刺激的是标题里那句“alien science”。人类化学家两个世纪靠直觉和试错摸出的反应空间，只是全部可能性的一小块角落；如果 AI 能系统性地在里面搜索，那些过去没人做过的反应就会像新大陆一样冒出来。药物研发、材料、能源，全都会被拖着往前走。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" target="_blank" rel="noopener noreferrer">OpenAI赞同Anthropic关于放慢AI发展节奏的呼吁，却未给出具体细节。</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic 的 Dario Amodei 刚公开提出要用立法节奏给 AI 演进“限速”，几个小时后，OpenAI 的 Sam Altman 和 Greg Brockman 就跟进表态，呼吁对超级智能设定上限——但没提政府该扮演什么角色，也没说谁来执行。同样是喊“慢一点”，两家公司的落点差得很远。<br><br>这个细节很关键。Anthropic 说的是要写进法律的约束，OpenAI 说的是“要有界限”，却回避了谁来划线、谁来执法。于是这场安全节奏之争，实质上变成了“谁来定规则”的争夺：对一家把 AGI 当作终极目标的实验室来说，主动交出规则定义权，代价实在太大。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/canva/" target="_blank" rel="noopener noreferrer">Canva 如何在 AI 时代展开竞争：模型、评估与 MCP</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇 Latent Space 对话讨论的，不只是 Canva 如何“接入 AI”，而是当基础模型能力日益趋同，应用公司怎样建立一套真正可交付的 AI 产品系统。Canva AI Research 负责人介绍了两个互补方向：Craft 负责先规划、再生成图像，Brush 则面向已有设计做编辑；谈话进一步延伸到模型选择、评测体系与 MCP。<br><br>最有价值之处，是把 AI 产品拆成“理解意图—规划—生成或修改—质量验证”的完整链路。垂直训练数据、产品约束和真实用户反馈，决定模型是否能稳定完成任务；而 MCP 这类协议，则让模型以可连接、可组合的方式调用外部能力。文章呈现的重点不是某个炫目的生成样例，而是一个成熟平台如何把研究、产品与评测对齐。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.lennysnewsletter.com/p/my-ai-video-stack-5-workflows-with" target="_blank" rel="noopener noreferrer">我的 AI 视频工作流：使用 Gemini 4 Neon 和 Claude Opus 5.5 的 5 套流程</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章用五条工作流回答一个很实际的问题：LLM 视频工具究竟只是零散功能，还是可以组成稳定的内容生产 Agent。作者把访谈录音转成短视频、把 changelog 做成流行朋克风产品视频，再把博客文章变成带画面的动画播客，组合 Claude、Gemini 4 Neon、Suno 与 HyperFrames，让不同模型各承担其擅长的环节。<br><br>它最有启发的地方，不是最终成片有多炫，而是展示了“内容生产”如何被拆成脚本、素材、配音、剪辑和验收等可交接任务。跨模型编排因此不靠一句万能提示词，而依赖清晰的输入输出协议、人工检查点与对失败模式的处理；读者可以看到哪些步骤适合自动化，哪些仍需人做判断。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/fchollet/status/2127517058871251283" target="_blank" rel="noopener noreferrer">François Chollet</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;The human mind is an infosec nightmare. Over decades, propaganda techniques have perfected the exploitation of the exact same bugs. They never get patched. Now AI will take over that optimization work.&quot;<br><br>**解读**: Chollet认为，人类大脑一直是信息安全的噩梦：宣传术已把利用认知漏洞磨到极致，如今AI将接管这套“漏洞优化”。这意味着操纵、欺骗和舆论攻势会继续升级，值得警惕。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2127466073427705858" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Anthropic says they will replace all 3rd party SaaS with secure versions built using AI<br><br>This is literally the best thing to do</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/trq212/status/2127528537854988298" target="_blank" rel="noopener noreferrer">Thariq</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;I&#39;ve started getting reels for extremely niche local topics, like Lawrence Tech vs Indiana Tech volleyball, and they&#39;re surprisingly well produced.<br><br>As models get better and cheaper, I could see local scenes really benefiting from big-league production quality. https://t.co/9wgnvU3vrb&quot;</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-01 07:08:11</p>
+        </footer>
+    </div>
+</body>
+
+</html>
