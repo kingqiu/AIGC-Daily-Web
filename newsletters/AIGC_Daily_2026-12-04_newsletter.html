@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-04">
+    <title>AIGC Daily #767 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-04 星期五</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1049263/cisa-anthropic-openai-cryptographic-security-statement" target="_blank" rel="noopener noreferrer">Anthropic、OpenAI 等公司推动紧急升级至先进加密技术</a>
+                    </div>
+                </div>
+                <p class="article-summary">亚马逊、Anthropic、苹果、谷歌、OpenAI等八家公司联合支持美国政府的后量子加密迁移指南，呼吁业界加速升级。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security" target="_blank" rel="noopener noreferrer">在人工智能加密技术风险警告发出后，比特币价格暴跌</a>
+                    </div>
+                </div>
+                <p class="article-summary">比特币在AI密码学风险警告发布后跌至约5.2万美元的两年低点，凸显市场对后量子安全的担忧。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/" target="_blank" rel="noopener noreferrer">沃伦就中国芯片销售及与特朗普的关系严厉批评英伟达的黄仁勋</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国参议员沃伦就英伟达对华芯片销售及黄仁勋与特朗普政府的关系公开提出质疑与指控。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener noreferrer">在 Gemini API 中引入对话中途指令</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 在 Gemini API 推出“对话中途指令”预览：开发者不必等一轮对话结束，便可追加说明、调整模型的行为边界，并预览对话中的工具变更。过去，Agent 的系统提示和工具清单往往在任务开始时一次设定；一旦用户根据首轮结果追加要求，开发者常见做法是重建请求，或在应用层另行拼装上下文，既浪费调用，也让状态管理变复杂。<br><br>这项更新真正重要的，不是多了一个参数，而是长链路任务可以在执行过程中被纠偏。客服、研究和编码场景里，人往往看到第一轮输出才会补充约束；若上下文得以保留、指令能即时生效，就能减少重复请求与等待，并提升 Agent 的稳定性和可审计性。Google 先以预览版开放，也说明接口设计和向后兼容仍在打磨。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate" target="_blank" rel="noopener noreferrer">OpenAI因气候污染问题遭人权投诉</a>
+                    </div>
+                </div>
+                <p class="article-summary">一桩针对 OpenAI 的人类权利投诉已提交给联合国人权理事会。投诉方认为，OpenAI 及其 ChatGPT 背后不断扩张、耗电巨大的 AI 数据中心带来的气候影响，可能转化为现实人权伤害，而公司没有采取足够措施加以预防。这里必须强调，投诉目前代表一方提出指控，并非联合国已经作出的侵权认定。<br><br>为什么今天值得读？因为 AI 行业的争论正在从“模型是否安全”扩展到“算力扩张的代价由谁承担”。数据中心选址、用电来源、碳排放与社区公平，过去通常属于能源和环保监管，现在却被直接连接到人权和 AI 产品责任。一旦这类叙事进入国际机构，后续可能影响监管口径、企业披露、采购标准，甚至数据中心的建设速度。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-opinion-issue-985-do" target="_blank" rel="noopener noreferrer">The Sequence 观点——第985期：智能体是否需要一种新的操作系统？</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章追问：当 AI Agent 从聊天窗口走进真实业务，谁来充当它的“操作系统”？一位创办了规模 40 亿美元量化基金的创始人正准备发布一套 Agent kernel，问题意识很准确，但真正困难不在再造一层熟悉的 OS，而在决定它应位于基础设施的哪一层。<br><br>讨论触及 Agent runtime 的核心：工具调用如何调度，长任务的状态和记忆放在哪里，权限与隔离怎样设置，失败、重试和人工接管如何发生。传统 OS 假设程序行为相对确定，而 LLM Agent 的输出具有概率性，还会跨 SaaS、代码环境与外部世界行动。因此，调度、上下文、审计与安全边界必须一起设计。文章最值得读的地方，是拆穿“把现有工作流包成工具就等于 Agent 平台”的轻率想象，并呈现横向通用内核与垂直 Agent 产品之间必须取舍的张力。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://newsletter.pragmaticengineer.com/p/the-pulse-new-gig-offers-devs-150" target="_blank" rel="noopener noreferrer">The Pulse：全新零工机会，开发者训练 AI 模型每小时可赚 150～250 美元</a>
+                    </div>
+                </div>
+                <p class="article-summary">这份 The Pulse 并不只是招聘新闻：它把一个看似简单的“按小时训练模型”任务，当作观察 AI 工程劳动市场变化的窗口。开发者以每小时 150—250 美元的高价，为模型提供编码、调试或判断反馈。稀缺的不是再写一个 demo，而是能判断复杂软件任务是否真正完成的专业能力。<br><br>同篇还讨论 IDE 是否会从主流开发工具的中心退场，以及 Google 因开发者使用 Antigravity 而封号所暴露的平台边界。两件事拼在一起，呈现了开发范式的迁移：人从持续编写代码，转向设计环境、标注奖励、审查结果和维护 eval；IDE 也从编辑器变成 Agent 的工作台、上下文来源与权限边界。高价 gig 则是 RLHF 与后训练需求外溢到自由职业市场的早期信号。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.03298" target="_blank" rel="noopener noreferrer">ReMAS：面向多智能体系统的跨场景可复用工作流设计</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出ReMAS跨场景可复用多智能体工作流设计方法：首阶段仅搜索任务族共享且与配置无关的紧凑拓扑，节点级实现延后决定，从而避免反复执行完整候选流程，显著降低执行器令牌与搜索成本，并支持工作流在不同任务间迁移复用，尤其适合工具与节点配置频繁变化的任务集合。<br><br>**与AI Agent的关联**: 直接面向多智能体系统的工作流自动设计，兼顾拓扑结构、节点实现与优化预算，能降低构建和迭代Agent系统的成本，对协作架构复用及规模化部署具有实际价值。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.03069" target="_blank" rel="noopener noreferrer">从自我纠错到自我演化：用于数学推理的智能体式测试时学习</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出SC2SE智能体式测试时学习框架，将模型在数学推理中的自我纠错经验沉淀为可复用技能；在参数冻结且无需标准答案的条件下，技能库可持续指导后续解题，形成从自我纠错到自我演化的闭环，并提升复杂推理任务中的适应性与持续改进能力。<br><br>**与AI Agent的关联**: 把Agent的反思、纠错和经验复用机制用于测试时推理，使智能体能够在部署中自主积累策略，而非仅依赖离线训练，对规划推理型Agent的能力增强与低成本迭代具有直接价值。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/INK-Q/agy-fast" target="_blank" rel="noopener noreferrer">INK-Q/agy-fast</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.<br><br>代码许可证：MIT</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-04 06:57:25</p>
+        </footer>
+    </div>
+</body>
+
+</html>
