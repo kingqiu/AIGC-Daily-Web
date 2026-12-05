@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-05">
+    <title>AIGC Daily #769 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-05 星期六</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/" target="_blank" rel="noopener noreferrer">英伟达CEO黄仁勋在参议院公信力重挫</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国参议院银行委员会两党议员公开质询黄仁勋，焦点包括对华芯片走私及其诚信问题。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://36kr.com/newsflashes/4097917105505540?f=rss" target="_blank" rel="noopener noreferrer">美股大型科技股盘前跌多涨少，英伟达跌超4%</a>
+                    </div>
+                </div>
+                <p class="article-summary">黄仁勋遭国会质询后科技股承压，英伟达盘前跌超4%，微软跌超2%。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://openai.com/index/expanding-ai-access-california-government" target="_blank" rel="noopener noreferrer">扩大加州公职人员的 AI 使用范围</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI扩大AI服务覆盖，向加州符合条件的政府机构提供ChatGPT Enterprise优惠。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank" rel="noopener noreferrer">台积电向亚利桑那州工厂追加1000亿美元投资，只因大家都渴望获得芯片</a>
+                    </div>
+                </div>
+                <p class="article-summary">TSMC 决定向亚利桑那项目再追加 1000 亿美元，这个数字大到很难只用“扩产”来带过。此前 AI 数据中心一轮接一轮地吃掉算力，先进制程与相关封装能力持续吃紧，客户要的不只是今年有货，而是几年后仍有稳定供给；TSMC 用真金白银回应这份需求。<br><br>更关键的是，这不只是台积电多建几座厂。它会把供应链的一部分从台湾带到美国，带来本地制造体系，也给美国的芯片安全多一层缓冲。对台积电而言，这是在订单增长与地缘风险之间同时下注；对下游客户来说，则是交期和供应链韧性的长期保险。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/" target="_blank" rel="noopener noreferrer">承诺式调优：无需标注推理依据即可训练推理模型</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 最新研究给出了 Commitment tuning，瞄准 reasoning models 训练里一个很现实的瓶颈：没有人工标注的逐步推理链，模型照样能不能学出扎实推理。传统 process supervision 要让人检查每一步是否合理，数据贵、慢，还容易受标注者水平限制；这项工作尝试用答案层面的反馈与“承诺”一致性形成训练约束。<br><br>说白了，它想拆掉的不只是数据标注这一道人工工序，而是让 reasoning post-training 更容易规模化。今天决定一个模型上限的，往往不只是“还能再挂多少卡”，而是能否持续拿到高质量反馈。如果只靠结果层信号也能稳定提升，科学、数学和长链条任务的后训练，都可能出现一条成本更低的路。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/" target="_blank" rel="noopener noreferrer">深入解析 Grok Bot 1.0——Lauren Tan 与 Matt Palmer，SpaceXSI</a>
+                    </div>
+                </div>
+                <p class="article-summary">文章从 Matt Palmer 加入 Cursor 后的入职实验切入：他没有通过 Slack 反复请教经理 Lee Robinson，而是把团队知识库交给早期 Grok Bot，观察这个“AI 同事”究竟能独立学到什么。随后的拆解把问题从个人试用推向组织级 Agent：模型怎样持续获得上下文，如何调用工具与交接任务，又该在哪些环节保留人的控制。<br><br>最有价值之处，是它没有停留在展示 Bot 会回答几个问题，而是追问它能否形成可依赖的工作闭环。知识是否及时更新、权限是否匹配任务、错误由谁发现、人的判断应该放在哪一层，这些才是决定 Agent 能否真正进入团队的关键。读完不妨用四个问题审视自己的系统：它能访问什么、如何记住任务、何时请求确认、怎样证明工作已经完成。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://newsletter.theaiedge.io/p/how-ai-agents-find-and-load-the-right-tools" target="_blank" rel="noopener noreferrer">AI 智能体如何搜索庞大的工具目录</a>
+                    </div>
+                </div>
+                <p class="article-summary">当 Agent 可调用的工具从几十个膨胀到上千个，最先失效的往往不是推理能力，而是“找到并正确装载工具”的上下文管理。这篇文章沿着一个完整任务，比较三种策略：把所有 schema 尽早塞进 prompt、用紧凑目录降低初始负担，以及让隐藏目录通过检索按需暴露。<br><br>它最有用的地方，是不只比较最终成功率，还把 token 消耗、延迟、误选工具与重复搜索一并计入。由此可以看到，Tool Search 或 RAG 并非简单多接一个向量库，而是在 Agent、工具注册表和上下文窗口之间重新分配信息：模型何时知道“有哪些工具”，何时才看到完整参数与说明，直接决定昂贵调用能否稳定完成复杂任务。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/AnthropicAI/status/2128932614069444731" target="_blank" rel="noopener noreferrer">Anthropic</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;OpenAI’s @merettm recently shared the pretraining loss trend for their models. Now our Chief Science Officer, Jared Kaplan, is sharing ours.<br><br>Jared also discusses the advantages and drawbacks of loss as a measure for pacing the frontier: https://t.co/u7jSSrQkbB https://t.co/YSPor3KMnh&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/garrytan/status/2128996104624832709" target="_blank" rel="noopener noreferrer">Garry Tan</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Zero to $80M annualized run rate in 7 months, 3 cofounders, fleet of agents<br><br>A new era of scale through agentmaxxing is now here&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/fchollet/status/2128915936073957815" target="_blank" rel="noopener noreferrer">François Chollet</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Special guest Kannappan is now presenting a case study on a large-scale production system migration from TF to JAX using Keras 3.<br><br>Observed: 2.6x inference speedup, -80% cheaper training! https://t.co/NNwbD97oir&quot;</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.05074" target="_blank" rel="noopener noreferrer">TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions</a>
+                    </div>
+                </div>
+                <p class="article-summary">---</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.05164" target="_blank" rel="noopener noreferrer">GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/DIYgod/pinky" target="_blank" rel="noopener noreferrer">DIYgod/pinky</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：Let AI use your iPhone or Android phone, with you in the loop: any MCP agent from macOS, Windows or Linux, or Pinky itself, right on the phone.<br><br>代码许可证：Apache-2.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-05 08:07:30</p>
+        </footer>
+    </div>
+</body>
+
+</html>
