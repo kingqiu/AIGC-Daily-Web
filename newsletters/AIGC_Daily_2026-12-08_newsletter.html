@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-08">
+    <title>AIGC Daily #775 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-08 星期二</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect" target="_blank" rel="noopener noreferrer">英伟达、微软与 OpenAI 携手合作，推动 AI 智能体互联互通</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI、英伟达、微软与Notion承诺采用互操作上下文标准，推动跨平台AI智能体共享技能。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://finance.yahoo.com/technology/article/nvidia-debuts-nemotron-4-family-of-open-ai-models-at-first-gtc-since-ceo-saga-115427724.html" target="_blank" rel="noopener noreferrer">英伟达在经历首席执行官风波后的首场GTC大会上推出Nemotron 4开放人工智能模型系列</a>
+                    </div>
+                </div>
+                <p class="article-summary">英伟达联合微软等伙伴发布Nemotron 4开放模型系列，并推出逾65项评估的风险基准框架。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://36kr.com/newsflashes/4102084874618373?f=rss" target="_blank" rel="noopener noreferrer">Meta扩大个人AI智能体Muse全球推广范围，可连接邮件及日历等应用执行任务</a>
+                    </div>
+                </div>
+                <p class="article-summary">Meta扩大个人智能体Muse全球开放，可连接邮件、日历及零售应用并经授权执行任务。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://therundownai.beehiiv.com/p/the-nsa-quiet-brake-on-frontier-ai" target="_blank" rel="noopener noreferrer">NSA悄然踩下前沿AI的刹车</a>
+                    </div>
+                </div>
+                <p class="article-summary">The Rundown AI 的一篇报道把焦点放在 NSA 对前沿 AI 的影响上，并用“quiet brake”概括这道并不高调的约束。它不像一次公开的新禁令那样引人注目，却可能在决定高能力模型以多快的速度扩散、进入哪些敏感场景，以及机构可以在什么边界内使用它们。<br><br>这件事值得关注，是因为前沿 AI 正从互联网产品走向情报、国防和关键基础设施。模型能力越强，误用造成的后果就越难回收。NSA 的态度也向行业提供了一个现实坐标：安全要求不再只是公司自律文件里的原则，还可能成为采购、部署和权限设计中的硬门槛。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/" target="_blank" rel="noopener noreferrer">英伟达与北京监管机构达成的秘密协议帮助中国人工智能实验室赶上进度</a>
+                    </div>
+                </div>
+                <p class="article-summary">TechCrunch 披露了一条此前藏在芯片与监管之间的线：Nvidia 与北京监管机构曾达成一项秘密安排。DeepSeek 随后表示，其训练 2024 年的前沿 LLM 时使用了受这项安排影响的技术。单看一句话，容易把它当成普通的出口管制故事；但放回 Nvidia 对华芯片销售、先进算力审批和中国模型训练的背景，意义就完全不同。<br><br>它重要，是因为硬件准入决定的从来不只是“能不能买”，还会影响实验室的训练规模、迭代速度和成本。政策交易如果能够影响技术扩散，中美 AI 竞争的传导路径就会更隐蔽：模型能力差距可能不只是靠开源论文或产品创意缩小，也被供应链与监管安排共同塑造。对 Nvidia 来说，这是商业与合规问题；对中国 AI 公司来说，则关系到能否持续获得足够先进的基础设施。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.lennysnewsletter.com/p/how-two-basketball-coaches-built" target="_blank" rel="noopener noreferrer">两位篮球教练如何使用 Claude Code 打造 AI 助理教练｜Bill Dettering 与 Mike Murphy（Hoopsalytics）</a>
+                    </div>
+                </div>
+                <p class="article-summary">两位篮球教练如何把原本分散的 box score、阵容与投篮数据，组装成一个真正能参与日常执教决策的 AI assistant coach？这不是一篇追逐通用 Agent 概念的稿子，而是一段 41 分钟的实战拆解：Bill Dettering 与 Mike Murphy 展示 Hoopsalytics 如何借助 Claude Code，把比赛总结、阵容建议和投篮报告串成可用工作流。<br><br>最有价值之处，在于它把“AI 教练”从演示玩具拉回具体业务：输出不是泛泛的战术评论，而是基于比赛数据的可执行材料；教练既是需求提出者，也是验证建议是否贴合球员、对手与临场情境的人。Claude Code 在其中也不只是聊天入口，而是让领域专家快速定义任务、组合工具并持续迭代流程的脚手架。这提示我们，垂直 Agent 的护城河未必只是模型能力，还来自专家拆解问题的方式、数据口径与反馈闭环。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/" target="_blank" rel="noopener noreferrer">AI引发的密码学恐慌暴露出一个挥之不去的沟通问题</a>
+                    </div>
+                </div>
+                <p class="article-summary">文章围绕近期“AI是否会攻破密码学”的舆论风波指出，真正值得警惕的并非AI已经推翻现代加密，而是实验室能力、媒体叙事与安全社区之间长期存在的沟通断层。AI确实能被用于发现实现漏洞、优化攻击、筛选密钥和辅助密码分析，从而降低攻击成本、扩大可攻击面；但这不同于以算力穷举解决RSA、椭圆曲线等底层数学难题，也不意味着银行凭证与国家机密将自动失去保护。<br><br>作者进一步追问恐慌如何形成：研究往往在受控环境中取得有限成果，论文标题与媒体标题却容易被放大为“AI破解加密”；密码学家对威胁模型、适用条件和现实边界的澄清，却未必同步抵达公众、开发者与决策者。更深层的问题是，模型开发者、密码学家、漏洞披露者和监管者尚缺稳定协作机制，也没有共同评测标准说明AI何时、从何处、以何种权限构成实际风险。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2129970594590621909" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Wow! This gets more and more bizarre<br><br>Now Dario wants to write laws to dictate how humanity should use AI</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/garrytan/status/2129937329930518559" target="_blank" rel="noopener noreferrer">Garry Tan</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;AI has real world benefits and we are seeing it in healthcare now<br><br>Just scratching the surface&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/a16z/status/2130006980047868389" target="_blank" rel="noopener noreferrer">a16z</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Sam Altman on what the next generation will find hardest to believe we accepted as normal in 2026:<br><br>&quot;It&#39;ll be from little things like you actually got colds and the flu... You would go to a party, and then you would just feel horrible for five days and it did a bunch of damage to your body.&quot;</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.06385" target="_blank" rel="noopener noreferrer">HARNESS-SHIFT：工作流偏移下基于证据的智能体运行框架自修改</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出HARNESS-SHIFT，在工作流分布漂移时依据证据修订LLM智能体的脚手架决策规则；通过收集候选编辑产生分歧时的结果、保留其共识并以原策略作为回退，识别能够辨别候选修改的诊断查询，同时界定修订准确性的适用边界。<br><br>**与AI Agent的关联**: 直接解决自进化智能体在分布偏移下修改脚手架后表现不确定的问题，贯通策略修订、诊断查询与安全回退，为持续学习、稳健适配及生产环境中的受控自修改提供方法依据。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.06334" target="_blank" rel="noopener noreferrer">SWO：面向自我改进AI智能体的结构化工作流优化</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出结构化工作流优化（SWO）框架，将LLM智能体的失败检查、根因识别、组件修改与重复评测组织成迭代闭环，并分别处理提示词、工具、路由逻辑、工作流结构和代码等层面的故障，以评测结果驱动优化，减少部署中的人工调试成本。<br><br>**与AI Agent的关联**: 直接面向可部署智能体的持续改进，覆盖提示、工具、路由、结构与代码级故障的定位和再评测，可用于构建Agent工作流优化流水线，显著降低人工调参与上线验证成本。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">koala73/worldmonitor</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.<br><br>代码许可证：AGPL-3.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-08 05:31:50</p>
+        </footer>
+    </div>
+</body>
+
+</html>
