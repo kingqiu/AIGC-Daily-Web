@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-09">
+    <title>AIGC Daily #777 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-09 星期三</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research" target="_blank" rel="noopener noreferrer">Anthropic 阻止 Claude 开展可能破解加密技术的网络安全研究</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic更新Claude使用政策，阻止模型协助研究可破解广泛使用加密算法的新方法。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety" target="_blank" rel="noopener noreferrer">微软称，“人类已经失去了对人工智能的控制”，是时候采取行动了。</a>
+                    </div>
+                </div>
+                <p class="article-summary">微软总裁史密斯警告人类已失去对AI的集体控制，并呼吁美国国会迅速立法应对。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" target="_blank" rel="noopener noreferrer">Perplexity 借助 Codex 和 Daybreak 构建安全的 AI 搜索</a>
+                    </div>
+                </div>
+                <p class="article-summary">Perplexity用OpenAI的GPT-6 Astra和Sol服务用户，以Codex和Daybreak保障AI搜索安全。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search/" target="_blank" rel="noopener noreferrer">使用 Nano Banana 3（我们迄今为止最先进的图像模型）在搜索中创建和编辑图片。</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 宣布在 Search 中上线 Nano Banana 3，用户可以直接创建和编辑图片。官方把它称为“迄今最好的图像模型”，这次更新的重点并不只是又一个独立生图入口，而是把生成与编辑能力放进用户每天都会打开的搜索框：当需求以视觉结果出现时，答案不再只是一串文字或一组链接，而可以成为可继续修改的图像。<br><br>这件事真正有意思的是分发能力。独立 AI 产品可以靠榜单和新鲜感吸引用户，Search 却能把一次好奇变成高频使用，还能自然承接购物、旅行、学习和社交内容等场景。Google 没有在摘要中披露新的基准成绩，因此“最好”目前更像官方定位；但从产品位置看，图像生成正在从专业工具下沉为默认交互。接下来的竞争，不只是谁的图更漂亮，而是谁能更短地把想法变成可用成品。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/" target="_blank" rel="noopener noreferrer">Anthropic禁止使用Claude研究广泛使用的加密技术中的漏洞</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic 为 Claude 加入新的安全护栏，限制用户研究如何攻破广泛使用的加密算法。报道显示，从公开描述看，限制落在“寻找加密算法突破口”这一研究环节，系统会阻断相关请求。对普通用户影响可能不大，但它给 AI 安全划出了一条清晰的界线——能协助防御，不等于能替攻击者完成武器化探索。<br><br>为什么重要？因为漏洞研究天然具有双重用途，边界从来不是“做安全研究”或“做黑客攻击”这么简单。模型公司一旦把限制写进产品，就不仅是在优化模型，也是在塑造安全研究的工具链和合规现实。Anthropic 的取舍可能让企业更信任 Claude 处理高敏任务，也可能把部分研究者推向其他模型或开源方案。关键问题不是封禁本身，而是官方能否提供透明、可复核的例外机制，让合法审计不会被误伤。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/apify/" target="_blank" rel="noopener noreferrer">⚡️ 智能体商务的现状——Apify 首席执行官 Jan Čurn</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章讨论一个比“Agent 会不会点网页”更具体的问题：当 AI 开始替人消费，它究竟能买什么、怎么付钱，又该如何判断买到的东西值不值？以 Apify CEO Jan Čurn 的经验为入口，文章从一句很有画面感的判断展开——“你的 Agent 买的第一件东西，可能就是一次 API 调用”：比如为寻找 Luma 活动，Agent 发现按结果计费的 scraper，随后必须在调用前决定预算，并把费用与有效结果绑定。<br><br>真正有价值的是，它把“Agentic Commerce”从概念拆成一组棘手设计：机器能否找到可购买的能力，供应商能否提供稳定的 schema、定价与验收标准，Agent 是否有可执行的 spending policy，以及错误调用、坏数据和恶意服务由谁承担。讨论重点不是多一个购物按钮，而是 Agent 要成为自主交易者，必须先拥有钱包、权限、信誉与可审计的结算机制；否则所谓自动化，只是在放大错误速度。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/" target="_blank" rel="noopener noreferrer">《Pokémon GO》的开发者打造了一款映射现实世界的 AI 模型。</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇深度报道介绍 Niantic Spatial 推出的世界模型 Vega：当 Agent 不再只处理文字，而要进入导航、机器人或增强现实环境时，它必须知道“东西在哪里、距离多远、场景怎样变化”。Vega 的核心任务，是把照片与传感器数据快速转换成可供机器理解的精确 3D 地图，而不只是生成一个看起来逼真的三维场景。<br><br>文章最有价值的地方，是揭示了世界模型与空间感知之间的区别：视觉上像真的，不代表在尺度、位置和几何关系上足够准确，后者才决定机器能否规划路径、识别障碍并持续更新环境记忆。这也意味着，Vega 的意义不只在更快建模，而在于尝试把消费级设备采集的零散数据，转化为机器行动所需的可信空间底图；与此同时，传感器误差如何传播、地图在动态环境中如何更新，仍是走向可靠应用的关键问题。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.09395" target="_blank" rel="noopener noreferrer">TradeCraft：哪些决策流程使盈利的交易智能体脱颖而出？</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出TradeCraft基准，在支持规划、工具调用与长时程执行的通用智能体框架中评估LLM金融决策。它超越静态金融任务，结合实际收益与CREDO对比式指标考察不同决策过程，揭示盈利交易智能体在规划、执行和策略选择上的关键差异，为Agent能力归因提供实验基础。<br><br>**与AI Agent的关联**: 该研究直接面向具备规划、工具使用和长时程执行能力的LLM Agent，可用于比较Agent架构、提示与决策策略对真实任务表现的影响，对金融Agent评测、可靠性分析和落地具有直接价值。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.08550" target="_blank" rel="noopener noreferrer">FinAuditor：用于评估金融决策可信度与报告质量的主动可追溯审计器</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出FinAuditor，将金融报告评估从被动的LLM-as-a-Judge文本打分重构为主动、工具增强的过程验证。其通过推理循环主动检索或计算证据，并形成结构化验证轨迹，使报告结论的证据来源、计算过程与决策可信度均可追踪，从而提升金融审计的可解释性和可靠性。<br><br>**与AI Agent的关联**: FinAuditor是典型的工具型Agent范式，融合主动取证、循环推理与结构化证据轨迹。其设计可迁移到合规、审计和风险核查场景，为可信Agent的流程设计、过程评估及实际应用提供方法参考。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">NVIDIA/garak</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：the LLM vulnerability scanner<br><br>代码许可证：Apache-2.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-09 07:10:28</p>
+        </footer>
+    </div>
+</body>
+
+</html>
