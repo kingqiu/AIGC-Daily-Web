@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-11">
+    <title>AIGC Daily #781 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-11 星期五</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing" target="_blank" rel="noopener noreferrer">黄仁勋称，英伟达将“保留”人工智能云系统的所有权，以打击芯片走私。</a>
+                    </div>
+                </div>
+                <p class="article-summary">英伟达宣布调整AI云合规政策，将保留所供区域计算系统所有权，以应对芯片走私风险。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations" target="_blank" rel="noopener noreferrer">OpenAI称，ChatGPT针对涉及“对他人实施暴力风险”的对话推出了新的干预措施</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI为ChatGPT上线暴力风险干预机制，可自动警示、终止对话并暂停相关账号。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.leiphone.com/category/industrynews/oNUXbL5synUkJ7RC.html" target="_blank" rel="noopener noreferrer">蚂蚁数科发布Agentar零售版OS，打造零售业首个“AI智能决策大脑”</a>
+                    </div>
+                </div>
+                <p class="article-summary">蚂蚁数科发布Agentar零售版OS，以统一数据、智能终端和AI智能体，驱动零售餐饮连锁智能决策。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/" target="_blank" rel="noopener noreferrer">英伟达丑闻正在重塑这家芯片制造商的商业模式</a>
+                    </div>
+                </div>
+                <p class="article-summary">英伟达正在改写“卖芯片”的生意经。Jensen Huang 已向美国议员表示，针对部分客户，英伟达将不再直接出售完整的先进 AI 系统，而会转向更严格的准入与使用监督。Wired 将其视为 Nvidia 丑闻带来的结构性转向，而非一次性产品调整。<br><br>变化的关键不只是交易形式变了。英伟达过去主要交付算力和设备，如今却要了解系统最终卖给谁、如何部署、由谁使用，甚至介入客户运营。这会让它获得更大的议价权与合规话语权，也把出口管制、最终用途审查和声誉风险一并压到自身头上。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" target="_blank" rel="noopener noreferrer">SynthID Detector 最新更新</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 为 SynthID Detector 带来更新，开始检查 C2PA Content Credentials，把原本围绕自家 AI 生成标识构建的检测工具，往更开放的行业凭证体系推了一步。换句话说，面对一张图或一段视频，用户除了可以查看 SynthID 水印，也能借助内容在生成、编辑链路中留下的标准化溯源信息判断来源。<br><br>这件事重要，是因为生成式 AI 的争议已从“能不能做出以假乱真的内容”，转向“平台能否证明内容怎么来的”。单一水印可能受压缩、转码和裁剪影响，检测结果也容易让用户误以为系统给出了绝对真伪结论；C2PA 若能形成跨工具、跨平台兼容的凭证链，才有机会成为事实上的内容护照。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/decision-models-security/" target="_blank" rel="noopener noreferrer">安全决策模型：Gemini 领跑，Jev 存在信息泄露风险，Clef 成本翻倍</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章把 Agent 安全从“模型会不会识破恶意提示”的单一问题，拆成一项更接近真实使用的决策评测：给定工具调用被劫持的场景，Gemini、Jev 和 Clef 能否阻止越权动作，同时尽量不打断正常操作。作者分别施测直接指令、间接提示注入与边界清晰的合法请求，观察阻断率、误报和成本。<br><br>最有价值的并非一个冠军榜单，而是“拦得越严越好”的反例：安全模型若对日常调用过度敏感，Agent 仍无法工作；Jev 的“泄漏”提醒读者，识别攻击文本不等于真正约束工具执行；Gemini 的领先说明当前综合权衡更好，但 Clef 成本翻倍也揭示防护存在现实的算力与延迟账单。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-opinion-issue-990-when" target="_blank" rel="noopener noreferrer">《The Sequence》观点：第 990 期——当程序员成为智能体</a>
+                    </div>
+                </div>
+                <p class="article-summary">当程序员变成 Agent，编程语言还该为谁优化？Bret Taylor 的 Truss 试图回答这个不太舒服的问题：现有语言默认源码由人写、由人读、由人维护，编译与 lint 也围绕人类注意力设计；但若主要作者是模型，评价标准会转向约束是否清晰、反馈是否可机器消费，以及生成代码能否被可靠验证和迭代。<br><br>文章并未停留在“AI 会取代程序员”的口号，而是借 Truss 追问语言设计：如果环境、类型、测试和文档都能成为 Agent 可调用的反馈面，编程语言是否能从“表达意图的媒介”变成约束模型行为、压缩试错成本的工程接口？其中最值得玩味的是，机器作者需要的也许不是更简单的语法，而是更可预测、可检查且能暴露失败原因的系统。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.14219" target="_blank" rel="noopener noreferrer">TMerge：以并行速度实现并发 AI 智能体的可串行化执行</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出TMerge可串行化并发执行机制，面向多个智能体或子智能体共享同一计算机工作区时的一致性、状态竞争与并行效率问题，将任务执行中的共享状态变更纳入可隔离、可协调的调度过程，在保留并行速度的同时提升人机协同和多智能体并发运行的安全性。<br><br>**与AI Agent的关联**: 直接面向AI Agent并发执行基础设施，解决多任务、子智能体与人类共享工作区时的数据竞争和一致性问题，可支撑并行工具调用、协同任务编排及可靠的Agent运行时，具有明显工程落地价值。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.14636" target="_blank" rel="noopener noreferrer">扩展轨迹演化以训练长时程搜索智能体</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出面向长时程搜索智能体的轨迹演化扩展方法，针对传统拒绝采样微调独立生成完整轨迹、反复获取重叠信息且无法复用中间进展的问题，引入可持续积累探索状态的轨迹演化机制，并通过多轮训练提升智能体在多轮证据收集与工具协调中的搜索效率和任务表现。<br><br>**与AI Agent的关联**: 直接研究LLM智能体如何利用交互轨迹学习规划、证据搜集与工具调用策略，为长任务训练提供更高效的数据生成与优化范式，也可用于搜索、检索和复杂工具型Agent。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/mvschwarz/openrig" target="_blank" rel="noopener noreferrer">mvschwarz/openrig</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：Build your own network of agents from Claude Code, Codex and Pi: persistent teams with roles, shared context and owned work.<br><br>代码许可证：Apache-2.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-11 07:06:17</p>
+        </footer>
+    </div>
+</body>
+
+</html>
