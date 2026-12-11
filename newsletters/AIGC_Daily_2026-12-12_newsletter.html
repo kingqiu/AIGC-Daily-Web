@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-12">
+    <title>AIGC Daily #783 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-12 星期六</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">OpenAI 称，GPT-6.3 Astra 现已原生支持理解视频和音频。</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI发布GPT-6.3 Astra，新模型首次原生理解音频与视频，并主打更高效率。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang" target="_blank" rel="noopener noreferrer">伊丽莎白·沃伦正磨刀霍霍，准备向人工智能行业开刀</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国参议员沃伦将任参议院银行委员会主席，警告将追究AI模型造成损害的民事及刑事责任。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/" target="_blank" rel="noopener noreferrer">黄仁勋在国会又度过了糟糕的一天</a>
+                    </div>
+                </div>
+                <p class="article-summary">英伟达CEO黄仁勋赴国会就AI芯片对华流通问题作证，遭议员严厉质询。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">隆重推出 GPT‑6.3 Astra</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI 正式推出 GPT‑6.3 Astra，并把它定位为面向“最难工作”的新一代旗舰模型。这个定位很直接：重点不是陪你多聊几轮，而是承接更长、更复杂、需要连续执行的任务。发布的重心也落在专业工作流上，说明模型竞争正在从“回答得更聪明”转向“能否把一件事真正做完”。<br><br>当然，发布即巅峰还谈不上。真正的考验是它在长任务中的稳定性、工具调用、上下文管理，以及使用成本是否配得上旗舰身份。Astra 若能把复杂项目拆解、协作、验证和交付连成闭环，开发者感受到的就不只是模型升级，而会是工作方式的一次改写；接下来最该看的不是演示有多炫，而是它能否在真实业务里少返工、少踩坑。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed" target="_blank" rel="noopener noreferrer">我曾经很讨厌 GPT-6.2，但 GPT-6.3 Astra 让我改变了看法。</a>
+                    </div>
+                </div>
+                <p class="article-summary">比发布消息更有意思的，是 Lenny 对 GPT‑6.3 Astra 的上手体验：在 Codex Persistent Mode 中，他让 70 个 subagents 并行工作，一夜之间删掉接近 25 万行代码；还用模型完成了完全由代码生成的 Blender 动画。<br><br>这组数字真正有冲击力之处，不是“会写代码”本身，而是任务长度、并行规模与交付物的复杂度。一个聊天模型偶尔写出一段可用代码并不稀奇，能把大型代码库拆解、持续推进，才接近团队级协作者。Blender 动画案例也说明，Astra 的边界正从文字和软件工程，伸向可验证的创意生产。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-robotics-issue-986-who" target="_blank" rel="noopener noreferrer">The Sequence 机器人技术——第986期：是谁教会了 Astra 使用它的双手？</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇 The Sequence Robotics 没有把“机器人会用一只手”停留在演示视频，而是追问：Astra 究竟如何把视觉理解、抓取动作与任务规划连成可用的智能体能力？Rubik’s Cube 和难拧的瓶盖既是测试题，也暴露了实验室里“偶尔做对”与现实场景“长期稳定做好”之间的巨大差距。<br><br>文章最有价值的地方，是把 dexterity（灵巧操作）放回完整链路审视：机器人需要的不只是更大的视觉—语言—动作模型，还包括数据如何获得、动作如何表示、失败如何识别、经验如何回流，以及系统延迟和硬件成本能否支撑商业部署。沿着魔方与瓶盖两个案例，读者能看到通用策略、专用工程与随机环境之间的真实取舍。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.bytebytego.com/p/domain-driven-design-ddd-demystified-182" target="_blank" rel="noopener noreferrer">领域驱动设计（DDD）揭秘</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章系统讲清 Domain-Driven Design（DDD），核心不是背几个名词，而是理解 Bounded Context、Aggregate 与 Ubiquitous Language 如何共同约束复杂系统：不同上下文要有明确边界，聚合负责守住状态不变量，统一语言则让业务概念、代码与调用接口说同一种话；文中还通过实际例子说明它们如何配合。<br><br>虽然它不是一篇专门的 Agent 教程，却很适合正在搭建 coding agent、研究助手或多智能体工作流的工程师借鉴。把检索、规划、工具调用、记忆和执行视为不同上下文，就能减少一个“全知提示词”承载所有职责造成的耦合；用 Aggregate 思路设计任务状态与工具副作用，可避免重试造成重复写入；先定义统一语言，再生成 tool schema，往往比事后修补 prompt 更有效。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2131443069241413974" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;The best way to prevent Dario from taking full control is to out-innovate him<br><br>- help OpenAI survive
+- push for Google to launch and iterate rapidly
+- give Grok and Meta feedback on models
+- work on open-source AI</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/trq212/status/2131482656366121032" target="_blank" rel="noopener noreferrer">Thariq</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;6.3 is a really great model. I&#39;m particularly excited about native video and audio, it unlocks whole new ways of working.<br><br>For example, I recorded a video of me drawing mockups on a whiteboard and talking over the user flow. Astra made it into a fully interactive mockup.&quot;</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/a16z/status/2131457241001902146" target="_blank" rel="noopener noreferrer">a16z</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Agents surpassed humans as AI&#39;s biggest users in February, and now burn close to 10x more tokens<br><br>Weekly tokens on OpenRouter:
+- Agents: 203T
+- Humans: 24T
+- Mixed: 23T</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.16328" target="_blank" rel="noopener noreferrer">HarnessWeaver：通过任务条件化Harness组合与模型路由实现持续自我改进</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出HarnessWeaver双时间尺度框架：在任务时由Weaver依据累积经验进行任务条件化模型路由与Harness组合，在更慢周期复用执行反馈并更新组件，无需训练模型参数，从而缓解规划、工具调用和执行控制不足造成的失败。<br><br>**与AI Agent的关联**: 该工作直接面向Agent的持续自我改进，把模型选择、规划、工具编排与执行控制统一为可积累、可组合的任务条件化Harness，为低成本部署长期学习型Agent提供实用路径。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.16400" target="_blank" rel="noopener noreferrer">B-MEM：面向LLM智能体的信念约束程序性知识使用</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出B-MEM，将智能体从过往经验或专家示范中提炼的技能视为信念而非无条件指令；推理时结合当前环境证据判断技能是否适用、必要及可执行，并据此选择或拒绝调用，避免传统技能RAG诱发无关或不可行操作。<br><br>**与AI Agent的关联**: B-MEM聚焦Agent的程序性记忆与技能复用，直接改善工具型任务中的决策可靠性、效率和安全性，为构建可审计、能自我约束的长期记忆Agent提供方法基础。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/samuelgursky/davinci-resolve-mcp" target="_blank" rel="noopener noreferrer">samuelgursky/davinci-resolve-mcp</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：MCP server integration for DaVinci Resolve Studio<br><br>代码许可证：MIT</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-12 07:15:24</p>
+        </footer>
+    </div>
+</body>
+
+</html>
