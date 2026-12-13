@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-14">
+    <title>AIGC Daily #787 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-14 星期一</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/" target="_blank" rel="noopener noreferrer">我试用了谷歌的 Nano Banana 3——AI 编辑时代正式到来</a>
+                    </div>
+                </div>
+                <p class="article-summary">谷歌发布Nano Banana 3图像模型，支持光照调整、图层分离和文字精准编辑，进一步强化生成式图像编辑能力。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.wsj.com/business/lseg-backs-startup-reflexivity-in-push-to-bring-ai-agents-to-trading-floors-028ad93c" target="_blank" rel="noopener noreferrer">独家｜LSEG领投AI初创公司Reflexivity的5200万美元融资轮——《华尔街日报》</a>
+                    </div>
+                </div>
+                <p class="article-summary">伦交所集团领投AI初创公司Reflexivity 5200万美元融资，以扩大研究智能体在交易及机构投资者中的应用。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/" target="_blank" rel="noopener noreferrer">Claude 用户最大的诉求是人工智能安全</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic对逾49万名Claude及Claude Code用户的调查显示，AI安全成为用户最大诉求。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://artificialcorner.com/p/claude-apps" target="_blank" rel="noopener noreferrer">Claude 刚刚迎来了一项改变游戏规则的更新</a>
+                    </div>
+                </div>
+                <p class="article-summary">Artificial Corner 最近体验 Claude 的新变化后，抓住了 一个很关键的进步：聊天不再只是聊天内容，用户可以把一段对话直接做成真正能使用的 app。比起单纯生成代码，这更像是把需求、界面和交互压进同一个工作流；文章还挑出 5 个最值得先做的应用场景，说明它并非只停留在演示功能。<br><br>如果体验足够稳定，Claude 正在把 AI 从“告诉你怎么做”推向“直接交付一个能点、能跑、能继续改的东西”。这会改变许多轻量工具的开发方式，也会让 ChatGPT、Claude 等产品之间的竞争从模型能力延伸到应用交付。对创业团队来说，做出一个可用原型的门槛会继续下降；但对平台来说，真正的护城河不是按钮多，而是能否理解上下文、处理失败，并把临时应用变成可持续使用的产品。我的看法是，聊天框不会消失，但它很可能退到幕后。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-radar-the-robots-are" target="_blank" rel="noopener noreferrer">序列雷达：机器人在加班，推土机却停着不动。</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章用“机器人还在加班，推土机却停着”概括 AI 落地的错位：LLM Agent 已能承受更长的任务链、持续调用工具并反复重试，而支撑它们的数据中心、电力与工程建设仍受审批、资本和施工节奏约束。OpenAI 给 Astra 更多时间、Meta 降低 retries 成本，与 West Virginia 的 446 亿美元协议被放在同一张雷达图上，指向同一个问题：软件智能扩张得很快，物理与算力底座却无法即时复制。<br><br>文章最有价值之处，是把“Agent 能跑多久”和“企业敢不敢让它跑”放在一起讨论。更长的上下文、容错与重试机制，正在把 AI 从一次问答变成可交接、可监督的后台执行者；但长任务也会放大错误累积、权限边界、成本不可预测和审计困难。尤其当新基础设施尚未就绪时，Agent 能力提升未必马上转成可靠产能。值得读，因为它提供了一个比“模型又聪明了”更清醒的尺度：判断 AI 变革速度，既要看智能，也要看重试经济学、运行时长与现实建设周期的赛跑。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.bytebytego.com/p/free-workshop-how-to-evaluate-an" target="_blank" rel="noopener noreferrer">免费工作坊：如何评估 AI 智能体（Muse）</a>
+                    </div>
+                </div>
+                <p class="article-summary">这场工作坊直击 Agent 开发中最容易被忽略、也最决定上线质量的一环：如何定义“什么叫完成”。它以 Anthropic CPO Mike Krieger 的判断开场——“writing evals is probably the most important thing”——把评测从发布前的补充测试，提升为产品设计、迭代节奏乃至团队协作的核心。<br><br>其价值不在于宣称某个 Agent 已经足够聪明，而在于提醒读者：Agent 会规划、调用工具并产生多步轨迹，单纯检查最终答案无法暴露偶发失败。评测需要覆盖任务是否完成、过程是否可靠、失败后能否恢复、工具调用是否合规，以及成本与时延是否可接受；样本也应包含模糊指令、异常返回和长链任务。只有先把这些失败方式写成可重复执行的 eval，团队才知道改 prompt、换模型或调整工具后，究竟变好了，还是只是换了一种错误。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/fchollet/status/2132217752823947375" target="_blank" rel="noopener noreferrer">François Chollet</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;The most dangerous myth in tech is that progress has a single, inevitable direction. The future is what we make of it.&quot;<br><br>**解读**: Chollet 提醒，科技进步并没有唯一且必然的方向，未来取决于人的选择。这是在反驳“模型越大、AGI越近”的线性叙事：技术路径仍可被研究、产品和制度共同改写。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2132210346337391066" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;There is a HUGE DISCONNECT between reality and perception in AI<br><br>PERCEPTION: AI is insanely dangerous and powerful and is taking control of humanity.  We must stop it</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/trq212/status/2132202069406994826" target="_blank" rel="noopener noreferrer">Thariq</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;I think the best way to build complex new projects with agents is to:<br><br>- write a detailed spec, ask the model to interview you
+- make interactive html mockups that cover the core flows, design, etc (iterate until it feels good)
+- give the agent that context and break down the work,  build it piece by piece
+- iterate as needed
+- if you end up diverging too much, throw it out and start again with the new information you&#39;ve learned</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/sgl-project/sglang-omni" target="_blank" rel="noopener noreferrer">sgl-project/sglang-omni</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：High Performance Serving Runtime For Interactive Super Intelligence System<br><br>代码许可证：Apache-2.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-14 07:13:24</p>
+        </footer>
+    </div>
+</body>
+
+</html>
