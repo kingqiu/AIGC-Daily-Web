@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-17">
+    <title>AIGC Daily #793 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-17 星期四</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener noreferrer">谷歌推出 Titanium，这是其首个专为前沿网络安全打造的模型</a>
+                    </div>
+                </div>
+                <p class="article-summary">谷歌发布首款专用前沿网络安全模型Titanium，可协助研究人员发现关键系统零日漏洞。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/" target="_blank" rel="noopener noreferrer">各州总检察长称，无需新法律即可对前沿人工智能加以管控</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国四州总检察长援引既有法律要求遏制前沿AI研发，无需等待新安全立法。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse" target="_blank" rel="noopener noreferrer">现在，你可以在 Meta 的 AI 智能眼镜上与 Muse 对话。</a>
+                    </div>
+                </div>
+                <p class="article-summary">Meta在美国开始测试AI智能眼镜语音助手Muse，可唤醒眼镜并设置购物提醒等功能。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noopener noreferrer">借助 Gemini Live¹ 和 Gemini Live Duplex¹ 拓展自然对话的边界</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google DeepMind 发布 Gemini Live 1 与 Gemini Live Duplex 1，把 Gemini 的语音交互推向“自然对话”：前者面向实时、多轮交流，后者进一步强调低延迟的双向沟通。过去语音助手常在停顿、打断和上下文衔接上显得机械，用户每说一段都要重新组织指令；这组更新真正要解决的，是让模型不仅听清字词，还能理解对话正在发生什么，并给出时机更合适的回应。<br><br>这类能力看起来不像参数榜单那样醒目，却直接决定 AI 能否从“问一句答一句”变成随时可用的随身伙伴。对搜索、翻译、学习陪练和车载助手来说，响应是否自然，可能比多拿几个 benchmark 分数更影响留存。Google 此举也把竞争焦点从“谁更聪明”推向“谁更像一个在场的人”。我更关心的是，当对话越来越像真人，误听、抢话和错误上下文能否被清楚暴露，而不是被流畅语气掩盖。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://36kr.com/newsflashes/4115502267991812?f=rss" target="_blank" rel="noopener noreferrer">Anthropic携手Arm推动AI智能体硬件标准，拟向开源发展</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic 宣布与 Arm、霍华德·休斯医学研究所珍利亚研究园区合作，推动面向 AI 智能体的硬件标准 MHS，让不同设备通过统一接口安全控制传感器、机器人和执行器，同时为设备设置明确的安全限制。Infineon、NXP、Universal Robots，以及 AWS、Oracle 等企业正在探索或推进集成，MHS 目前仍处于研究预览阶段，并计划向开源方向发展。<br><br>这件事的重要性在于，它试图补上智能体从软件走向现实世界时最缺的一块基础设施。此前每种机器人、传感器都有自己的通信方式，智能体要真正进入物理世界，往往需要为每台设备单独适配；如果 MHS 能把接口、权限和安全边界做成通用语言，开发者就不必每次从底层重新搭桥。当然，标准真正取代现有协议并不容易，安全漏洞、厂商利益和设备兼容性都会拖慢进程。但至少，Anthropic 正把竞争从模型本身推向整个行动生态。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones" target="_blank" rel="noopener noreferrer">与 Angie Jones 一起构建 AI 智能体</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章讨论一个比“要不要用 Agent”更现实的问题：当企业已经大面积采用 AI，为什么软件交付速度几乎没变？Block 的实践给出一个刺眼答案——约 95% 的采用率并未显著提升 shipping speed；瓶颈不是模型会不会写代码，而是工作流、评审、上下文和责任链能否被重构。<br><br>Angie Jones 随后把重点从“买什么工具”移到“怎样把 Agent 做成可靠的软件”：先限定任务边界，再为工具调用建立可观察、可回放和可测试的流程；测试不能只看最终答案，还要覆盖失败路径；安全则依赖最小权限、隔离执行与敏感操作的人类确认。也就是说，Agent 的价值不由演示效果决定，而由评测、部署和治理决定。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-learning-loop-issue-832" target="_blank" rel="noopener noreferrer">序列学习循环——第994期：上周人工智能领域：下一个GPU秒应该用在哪里？</a>
+                    </div>
+                </div>
+                <p class="article-summary">这期文章真正追问的不是“模型又强了多少”，而是一个更接近 Agent economics 的问题：下一秒 GPU 应该被花在哪里？作者把三条线索并置——OpenAI 让模型拥有更多思考时间，Meta 尝试让智能以更低成本分发，NVIDIA 则重新审视模型如何学习。它们分别对应推理时算力、智能分发和学习算法，而不是同一种“模型更大”。<br><br>对 Agent 开发者而言，关键不是追赶单项 benchmark，而是计算投入如何兑换成功率：额外思考能否减少重试与工具调用失误，模型更便宜后能否支持持续在线运行，以及学习机制能否让系统从失败轨迹中改进。文章也提示，所谓学习闭环必须落到反馈来源、训练成本、延迟与可靠性上，否则只是把“会反思”包装成口号。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🐦 Ta们说</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/bindureddy/status/2133339224145551540" target="_blank" rel="noopener noreferrer">Bindu Reddy</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;🚨 Astra 6.3 Is The New Supreme King of Coding<br><br>- almost 10 pts higher than Opus 5.5 😲
+- 50% cheaper!
+- abnormally good at hard problems</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/demishassabis/status/2133243450736730354" target="_blank" rel="noopener noreferrer">Demis Hassabis</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Cyber defence is an urgent priority. Gemini Titanium brings frontier cyber defence to approved partners via our Fairwind Beacon program - helping safeguard vital systems and stay ahead of rapidly evolving threats. More info: https://t.co/EtKv5zbwKA&quot;<br><br>**解读**: Demis Hassabis 认为，网络防御已是Gemini的紧急战场，Fairwind计划将Titanium交给获批伙伴。模型进入关键基础设施安全值得关注，但真正考验是长期攻防能力，而非演示效果。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://x.com/garrytan/status/2133334907284070621" target="_blank" rel="noopener noreferrer">Garry Tan</a>
+                    </div>
+                </div>
+                <p class="article-summary">&gt; &quot;Adding Gemini Decisions 2 API to your AI agent to process your voice messages is very fun and interesting.<br><br>Some days I literally feel like I&#39;m building the computer in Her. This is one of those days. https://t.co/PvZH3KBAPd&quot;</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.23324" target="_blank" rel="noopener noreferrer">守护智能体对话：基于安全护栏模型的实时智能体间流量多标签基准</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出A2X-MultiLabel多标签基准，覆盖智能体间协商、委派与交易中的隐私泄露、行为完整性及协调失败；同时设计结合会话上下文、租户策略和实时消息流的风险识别护栏模型，弥补传统单消息固定有害分类护栏的不足。<br><br>**与AI Agent的关联**: 聚焦跨组织智能体通信这一Agent核心场景，将安全评估从孤立内容扩展至动态交互语境，可用于实时识别恶意委派、越权协作和策略违规，对多智能体平台部署具有直接价值。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.23566" target="_blank" rel="noopener noreferrer">TradingTeam：面向金融决策的程序化多智能体编排</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出程序化多智能体编排框架TradingTeam，使多个金融专业智能体在动态市场环境中协同分析，并按市场变化自适应调整工作流，同时保持各专家结论与组合决策逻辑的一致性，兼顾环境适应性与决策可解释性。<br><br>**与AI Agent的关联**: 直接面向大语言模型多智能体系统，聚焦动态环境下的任务分解、专家协作、结果聚合与工作流自适应，为高风险领域Agent的编排设计、效果评估和实际部署提供可复用范式。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/digitalsamba/agent-video-toolkit" target="_blank" rel="noopener noreferrer">digitalsamba/agent-video-toolkit</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：Make videos with your coding agent: script, AI voiceover, music, video clips and render, on open-source models that cost cents<br><br>代码许可证：MIT</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-17 07:16:39</p>
+        </footer>
+    </div>
+</body>
+
+</html>
