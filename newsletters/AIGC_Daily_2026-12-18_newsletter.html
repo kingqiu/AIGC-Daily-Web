@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-18">
+    <title>AIGC Daily #795 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-18 星期五</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/" target="_blank" rel="noopener noreferrer">卢特尼克称，他将要求科技企业使走私进入中国的芯片和 GPU 无法使用</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国商务部长称将要求芯片厂商为受出口管制的芯片加入“变砖”机制，阻止其流入中国。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/" target="_blank" rel="noopener noreferrer">Anthropic想攻克生物学难题，需要科学家的帮助</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic推出生物研究资助计划，最高投入1亿美元，支持科学家验证Claude生成的生物学猜想。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.leiphone.com/category/ai/otCfu2JvONdaOPHE.html" target="_blank" rel="noopener noreferrer">智源开源 OCDDE：基于 OC2.5 系综采样，打通结构预测到药物研发决策的闭环</a>
+                    </div>
+                </div>
+                <p class="article-summary">北京智源开源药物设计引擎OCDDE v0.1，基于OC2.5打通结构预测与药物研发决策闭环。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/" target="_blank" rel="noopener noreferrer">Mistral称，其新型开放权重AI模型价格足够低，足以实现对中国的赶超</a>
+                    </div>
+                </div>
+                <p class="article-summary">Mistral 近日一口气发布两款 open-weight 模型，并把矛头直接指向中国开源 AI 的价格优势。两款模型体量更小，主打能力与部署成本的平衡；它们未必在绝对性能上压过中国头部方案，但 Mistral 认为更低的价格足以抵消一部分差距。<br><br>这件事值得看，不只是“又发了两个模型”。open-weight 让企业可以在许可范围内自行下载、部署和微调；当价格成为与性能同等重要的竞争变量，模型竞争就从榜单冠军转向每次调用、每台服务器的综合成本。Mistral 想用“够用且便宜”撬开中国企业已经建立的成本优势。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://therundownai.beehiiv.com/p/four-states-sue-ai-labs-over-safety-risks" target="_blank" rel="noopener noreferrer">四州就安全风险起诉人工智能实验室</a>
+                    </div>
+                </div>
+                <p class="article-summary">据 The Rundown AI 汇总，美国四个州已经对 AI labs 提起诉讼，争议核心是这些实验室带来的安全风险。现有摘要没有披露完整诉状，因此目前更稳妥的表述是：监管争议正从“模型是否安全”的抽象讨论，转向州政府能否要求实验室对风险承担更具体的法律责任。<br><br>州级诉讼的分量在于，它不再只是某位用户遭遇 chatbot 伤害后的个案追责，而是可能追问模型设计、评测、红队测试、部署限制和事故响应是否存在缺口。对 OpenAI、Google、Anthropic、Meta 这类横跨全球的企业来说，安全承诺也将变成可被法庭检验的证据，而不只是首页上的原则声明。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-opinion-issue-995-how" target="_blank" rel="noopener noreferrer">《The Sequence》观点——第995期：两个单词中蕴含多少数据？</a>
+                    </div>
+                </div>
+                <p class="article-summary">当生成式模型可以大规模生产看似合理的训练语料时，“数据还值不值钱”已不能再按 token 数量回答。本文提出一个反直觉判断：合成数据越便宜，某些人类数据反而越贵，因为真正稀缺的不是文本数量，而是其中携带的意图、偏好、纠错信号与现实边界；“两个字里有多少数据”因此不只是数量隐喻，而是在追问一条样本能提供多少有效监督。<br><br>这一点对 Agent 尤其重要。模型可以批量合成工具调用记录、任务轨迹和偏好排序，却容易复制自己的盲点，把流畅当成正确；而少量来自真实使用者的目标表达、失败修正和结果反馈，反而能告诉模型该往哪里走、什么不能做。文章也把“人类数据”的价值从人工编写，转移到体现独立判断与真实代价上来。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.25837" target="_blank" rel="noopener noreferrer">通过智能体对大语言模型的物理推理进行基准评测与推进</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 构建包含200个案例、覆盖操作与运动等10个物理领域的评测基准，系统比较9种智能体架构，考察无需专门训练的大语言模型在机器人任务中作为物理推理引擎的能力，并分析不同脚手架对物理建模、预测、行动决策和整体性能的影响。<br><br>**与AI Agent的关联**: 论文将LLM智能体脚手架与具身物理推理直接结合，既提供可复现的评测框架，也为机器人智能体的能力设计、架构选择、训练数据生成与实际部署提供依据。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://arxiv.org/abs/2612.26013" target="_blank" rel="noopener noreferrer">ModCue：面向LLM多智能体系统的基于模型的失败归因</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出ModCue，一种面向LLM多智能体系统的模型化失败归因方法，通过显式建模可观察的步骤状态转移，定位造成任务失败的责任智能体及最早的关键错误步骤，从而避免反复查询模型、依赖标准答案、重新执行任务、额外微调或访问模型内部信息。<br><br>**与AI Agent的关联**: 失败传播是多智能体协作可靠性的核心瓶颈。ModCue无需重跑任务或侵入模型即可定位首个关键错误，可用于调试协作流程、比较智能体策略、构造错误训练数据并提升系统可审计性。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/QwenLM/qwen-code" target="_blank" rel="noopener noreferrer">QwenLM/qwen-code</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：An open-source AI coding agent that lives in your terminal.<br><br>代码许可证：Apache-2.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-18 06:56:39</p>
+        </footer>
+    </div>
+</body>
+
+</html>
