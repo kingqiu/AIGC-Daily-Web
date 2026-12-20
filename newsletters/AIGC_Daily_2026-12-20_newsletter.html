@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-20">
+    <title>AIGC Daily #799 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-20 星期日</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://mistral.ai/news/mistral-5" target="_blank" rel="noopener noreferrer">Mistral 5：Nano 与 Flash</a>
+                    </div>
+                </div>
+                <p class="article-summary">Mistral预览5系列模型，Nano和Flash与NVIDIA联合开发，并被称为最佳开放模型。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.leiphone.com/category/transportation/4SgW8R5hzdYbHQHZ.html" target="_blank" rel="noopener noreferrer">地平线星空与咖咖虾正式量产落地，全新风云T9L全球首搭</a>
+                    </div>
+                </div>
+                <p class="article-summary">地平线与奇瑞宣布风云T9L量产搭载Starry 6P芯片及KKClaw整车智能体操作系统。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener noreferrer">Anthropic 限制人工智能研究是为了安全，还是为了“削弱”竞争对手？</a>
+                    </div>
+                </div>
+                <p class="article-summary">Anthropic限制AI研究使用，强调安全目的，并称该做法可能不受欢迎。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" rel="noopener noreferrer">Google 2026 年度回顾：智能体时代的研究突破</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 发布 2026 年度研究回顾，把过去一年的成果放在“agentic era”这根主轴下重新梳理。官方展示的线索很有意思：机器人正在厨房里操作、蜂鸟这类需要连续感知与动作的场景，以及 Gemini Neon、Gemma 4 等研究拼图。比起再报一串跑分，它更像一张技术路线图——研究问题正从“模型能不能答对”，转向“系统能不能理解环境、规划并行动”。<br><br>这很重要，因为 Agent 的门槛从来不只是语言能力。模型一旦接入工具、机器人和长期任务，延迟、可靠性、记忆、动作一致性，以及失败后的安全退路，都会决定它究竟是演示品，还是能替人干活的基础设施。Google 把这些成果放进同一框架，也说明前沿竞争正从单模型参数战，转向完整智能系统的组合能力。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/" target="_blank" rel="noopener noreferrer">美国联邦航空管理局举报人称，人工智能的推出让空中交通管制员感到“困惑和沮丧”</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国联邦航空管理局（FAA）一名空中交通管制员通过 TechCrunch 表示，AI 工具 SMART 的仓促部署，已让一线管制员感到“困惑和沮丧”。这不是一项实验室 benchmark 的胜负，而是 AI 进入关键基础设施后的现场摩擦：当工具进入真实工作流，算法建议、操作界面、人员培训以及原有职责边界能否对齐，决定它究竟是在减负，还是在制造新的风险。<br><br>航空管制尤其值得警惕。错误不只发生在屏幕上，而可能直接对应航迹安全、机场容量和空域秩序。举报人的说法仍需结合 FAA 的正式调查、系统设计和部署记录核验，但它已经提出一个很现实的问题：AI“上线”不等于“可用”，尤其在需要快速判断和明确责任归属的场景里。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.interconnects.ai/p/anthropics-guardrails-against-open" target="_blank" rel="noopener noreferrer">Anthropic 针对开放科学设置的安全护栏将迅速加剧人工智能风险</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章讨论一个反直觉的问题：当 Anthropic 试图以安全为由限制外部研究者接触模型与相关能力时，开放程度下降未必更安全，反而可能让前沿风险更快积累。作者的核心判断是，安全不可能由一家供应商单独完成，真正的防线来自广泛复现、交叉评测和独立的红队压力测试。<br><br>最有价值之处，是它区分了“负责任开放”与“无差别放开”：问题不在于研究者是否应接触强模型，而在于访问规则、披露义务、危险能力评测和责任边界如何设计。文中那句“Knowledge in your hands isn&#39;t safer than knowledge in ours”点出了权力集中：当知识与验证能力只留在少数机构手中，外部很难发现盲区。对 Agent 尤其如此，能调用工具、执行长流程的模型更需要第三方验证其权限控制与失控边界。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/LilMGenius/paperthin" target="_blank" rel="noopener noreferrer">LilMGenius/paperthin</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：The skillbook for recursive self-improvement (RSI). NVIDIA&#39;s latest proof, unpacked with timeless engineering. Distilled from the OpenAI harness engineering hackathon winner&#39;s zero-touch method.<br><br>代码许可证：MIT</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-20 08:25:13</p>
+        </footer>
+    </div>
+</body>
+
+</html>
