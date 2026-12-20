@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-21">
+    <title>AIGC Daily #801 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-21 星期一</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/" target="_blank" rel="noopener noreferrer">美国参议院通过新的芯片出口管制措施</a>
+                    </div>
+                </div>
+                <p class="article-summary">美国参议院通过新一揽子芯片出口管制法案，众议院预计将于周一审议。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener noreferrer">OpenAI 声称已解决数学领域另一项备受关注的千禧年大奖难题</a>
+                    </div>
+                </div>
+                <p class="article-summary">OpenAI宣称攻克又一项千禧年数学难题，若获独立验证将成为AI数学研究里程碑。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://mistral.ai/news/mistral-5" target="_blank" rel="noopener noreferrer">Mistral 5：Nano 与 Flash</a>
+                    </div>
+                </div>
+                <p class="article-summary">Mistral联合英伟达预览Mistral 5 Nano与Flash，称其为同参数量最佳开放模型。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" rel="noopener noreferrer">谷歌2026年度回顾：智能体时代的科研突破</a>
+                    </div>
+                </div>
+                <p class="article-summary">Google 刚发布 2026 年研究回顾，把过去一年的重点放在“agentic era”：AI 不再只是聊天窗口里的问答，而是要进入环境、持续感知并完成任务。官方拼贴里，厨房里的机器人、飞行的蜂鸟，以及 Gemini Neon、Gemma 4 等线索同时出现，勾勒出模型、机器人与轻量系统并行推进的版图。<br><br>这不是一次只靠单个模型刷新榜单的发布，更像 Google 把研究栈重新摊开给你看：一端是通用模型，一端是更小、更贴近设备运行的系统，中间则是让模型拥有行动能力的 agent 与 embodied research。评价 AI 的单位也因此改变——不是一次回答有多聪明，而是一次任务能否少依赖人工接管。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-radar-the-week-ai-stopped" target="_blank" rel="noopener noreferrer">The Sequence Radar 第996期：AI停止等待我们的那一周</a>
+                    </div>
+                </div>
+                <p class="article-summary">The Sequence 的最新 Radar 没把焦点锁在某一个模型，而是用“AI stopped waiting for us”概括 OpenAI、Google 和 Thinking Machines 最近共同推进的方向：让智能同时监听、推理和行动。聊天时代是人问、模型答、再由人执行；现在模型开始进入持续运转的工作链，自己接收信号、拆解任务、调用工具并推进结果。<br><br>这听起来像措辞升级，背后的产品逻辑却变了。模型价值不再由“回答得像不像人”单独衡量，而是由任务完成率、响应速度和对环境变化的适应能力决定。尤其是能把感知、决策、执行连成闭环的系统，会先改写软件开发和知识工作的协作方式；谁控制入口，谁就更可能控制下一轮分发。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/atlassian/" target="_blank" rel="noopener noreferrer">“黑暗工厂”纯属胡扯——Atlassian 首席执行官迈克·坎农-布鲁克斯</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇对谈的主线，是 Atlassian CEO Mike Cannon-Brookes 为什么认为“Dark Factories（暗工厂）”是胡扯：把软件生产想象成由 AI agents 无人协作、端到端交付的机器，既高估了局部自动化，也忽略了现实产品中的目标、例外、信任与责任。<br><br>他的判断并不是“AI 没有用”，而是 AI 会压缩实现周期、提高人的杠杆，却不会自动消灭组织问题。Agent 可以接管大量重复执行，但前提仍是人类提供清晰目标、边界、上下文和反馈；能否写出一段代码，与能否独立经营一家公司，是两回事。这也是对“给团队塞几个 Agent，生产力就会暴涨”这一想象的直接纠偏。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://lexfridman.com/boris-cherny-katelyn-lesse/?utm_source=rss&utm_medium=rss&utm_campaign=boris-cherny-katelyn-lesse" target="_blank" rel="noopener noreferrer">#507——Anthropic、Claude、Claude Code、AI 智能体与编程的未来</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇 Lex Fridman 长谈没有满足于演示“AI 写代码”，而是追问 Claude Code 作为一个 coding agent 究竟如何工作。Boris Cherny 与 Anthropic 平台工程负责人 Katelyn Lesse 从产品交互、上下文管理、工具调用和工程基础设施几层，解释 Agent 如何理解任务、执行、获得反馈并持续修正。<br><br>最有价值的部分，是把 Agent 的瓶颈从“模型会不会生成代码”转移到“系统能否组织好上下文、暴露正确工具、建立可验证反馈，并让人保持控制”。对话还触及 Claude Code 的产品哲学：人应负责目标、边界与验收，Agent 负责高频执行；平台团队则必须处理可靠性、权限和规模化运行，而不能只靠堆叠更长的提示词。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/w01fb0ss/PiBot" target="_blank" rel="noopener noreferrer">w01fb0ss/PiBot</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：Tell Pi what you need: a local-first AI agent team works on your own computer (macOS, Windows, Linux) and asks before anything risky, even from your phone. Group chats, Claude Code &amp; Codex as Bots, computer use, browser, MCP. Open source, no telemetry.<br><br>代码许可证：Apache-2.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-21 07:37:18</p>
+        </footer>
+    </div>
+</body>
+
+</html>
