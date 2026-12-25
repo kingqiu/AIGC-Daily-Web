@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-26">
+    <title>AIGC Daily #811 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-26 星期六</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.youtube.com/watch?v=VeLP8LdkXjI" target="_blank" rel="noopener noreferrer">DeepSeek V4.1 刚刚开源，这场竞赛令美国实验室闻风丧胆</a>
+                    </div>
+                </div>
+                <p class="article-summary">DeepSeek发布V4.1 Flash 1214检查点并以MIT许可证开源，进一步加码开源模型竞争。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://georecall.ai/spin/metas-muse-glimmer-15-runs-locally-on-a-single-graphics-card-with-24gb-of-memory" target="_blank" rel="noopener noreferrer">Meta 的 Muse Glimmer 1.5 可在配备 24GB 显存的单张显卡上本地运行 | SpinGraph：突破性取景</a>
+                    </div>
+                </div>
+                <p class="article-summary">Meta推出开源30B参数Muse Glimmer 1.5，可在单张24GB显存显卡上本地运行。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.youtube.com/watch?v=vC4y1m-N-T8" target="_blank" rel="noopener noreferrer">免费 2840 亿参数开源 AI 智能体模型刚刚发布！Prime Intellect INTELLECT-4 详解</a>
+                    </div>
+                </div>
+                <p class="article-summary">Prime Intellect发布284B参数开源智能体模型INTELLECT-4，开放模型权重供开发者使用。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/greptile/" target="_blank" rel="noopener noreferrer">人工代码审查的消亡？——Greptile CEO Daksh Gupta</a>
+                    </div>
+                </div>
+                <p class="article-summary">Greptile CEO Daksh Gupta 在 Latent Space 提出一个很直接的问题：当 AI 代码审查机器人已经获得足够信任，人类还需要逐个批准 Pull Request 吗？他披露，一个很有代表性的变化是，Greptile 的客户先允许机器人直接合并代码，平台自身反而还没走到这一步。团队当然知道它会在哪些地方出错，真正值得看的，是客户已经在用真实权限替它做风险定价。<br><br>这件事比“AI 会不会写代码”更进一步。代码审查原本既是质量关卡，也是责任边界；一旦代理可以合并 PR，人的工作就不再只是看 diff，而要变成设定权限、抽查异常、处理模糊案例。开发者省下的时间，可能只是把判断力转移到监督 AI 上。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-radar-the-week-ai-stopped" target="_blank" rel="noopener noreferrer">《序列雷达》第996期：人工智能不再等待我们的那一周</a>
+                    </div>
+                </div>
+                <p class="article-summary">本期《The Sequence Radar》第996期聚焦一个关键转折：当OpenAI、Google与Thinking Machines等实验室相继推出能&quot;边听、边想、边行动&quot;的模型，AI竞争焦点已从&quot;更强的回答&quot;转向&quot;更少的等待&quot;。文章认为，实时性正成为继推理能力之后的新分水岭——新一代智能体在多模态感知、持续推理与工具调用之间不再串行切换，而是同时进行，从而具备主动性、连贯性与情境理解。<br><br>核心论据有三层：其一，语音与视觉输入的实时化，使AI从&quot;被唤醒的工具&quot;变为始终在线的协作者；其二，推理与行动合流后，系统可在对话中即时调用工具、修正计划、完成任务，人机&quot;回合式&quot;交互范式被打破；其三，Thinking Machines等新实验室入场，说明前沿竞争已进入以延迟、带宽与算力调度为核心的系统工程阶段。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="http://arxiv.org/abs/2612.41435v1" target="_blank" rel="noopener noreferrer">Ramulus：面向从最初构想到闭环结束的持续研究多智能体系统</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出Ramulus持续研究多智能体系统，将长期研究任务拆分为可衔接阶段，由多个智能体接力完成并核验部分成果，重点缓解单一智能体在长会话中的判断衰减与工作难以延续问题，形成从问题提出到研究闭环的持续工作流。<br><br>**与AI Agent的关联**: 该工作直接面向自主智能体与多智能体协作，探索如何让Agent跨会话维持研究线索、接力推理并形成可验证成果，对长期科研Agent和复杂任务编排具有直接价值。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="http://arxiv.org/abs/2612.41450v1" target="_blank" rel="noopener noreferrer">RSIBench：AI智能体能改进自己的运行框架吗？</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出RSIBench基准，系统评估当代AI Agent能否递归改进自身harness，包括上下文组织、工具调用和反馈机制；通过未见任务上的泛化测试与变更类型分析，区分真实能力提升和基准局部过拟合，并揭示哪些框架改动具有可迁移性。<br><br>**与AI Agent的关联**: 论文把Agent的工具、上下文和反馈封装视为可自我迭代的harness，直接研究自主改进与跨任务泛化，有助于设计会学习、会优化自身工作流的智能体及可靠评测标准。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">walidboulanouar/freefall</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.<br><br>代码许可证：MIT</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-26 07:17:08</p>
+        </footer>
+    </div>
+</body>
+
+</html>
