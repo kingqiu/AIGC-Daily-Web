@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="聚焦 AI Agent 领域最新动态 - 2026-12-31">
+    <title>AIGC Daily #820 | 两克伴AIGC日报</title>
+
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            /* Orange Brand Theme */
+            --primary: #FF8C42;
+            --primary-dark: #FF6B35;
+            --primary-light: #FFB380;
+
+            /* Text Colors */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #fafafa;
+
+            /* Border Colors */
+            --border-light: #e8e8e8;
+            --border-medium: #d0d0d0;
+
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+                'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+                'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.7;
+        }
+
+        /* ==================== Layout ==================== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: var(--space-2xl) var(--space-md);
+        }
+
+        /* ==================== Header with Logo ==================== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: var(--space-xl);
+            gap: var(--space-sm);
+            flex-wrap: nowrap;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--text-primary);
+        }
+
+        .header .date {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Hero Image ==================== */
+        .hero-image {
+            width: 100%;
+            margin: var(--space-lg) 0 var(--space-md);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        /* ==================== Sections ==================== */
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-header {
+            font-size: clamp(20px, 3vw, 22px);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        /* ==================== Article Cards ==================== */
+        .article {
+            margin-bottom: var(--space-md);
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .article:hover {
+            background: var(--bg-primary);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            transform: translateX(2px);
+        }
+
+        .article-title-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin-bottom: 12px;
+        }
+
+        .article-icon {
+            flex-shrink: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-top: 2px;
+            opacity: 0.6;
+        }
+
+        .article-title {
+            flex: 1;
+        }
+
+        .article-title a {
+            font-size: clamp(17px, 2.5vw, 19px);
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            line-height: 1.4;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            display: inline;
+        }
+
+        .article-title a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .article-summary {
+            font-size: clamp(15px, 2vw, 16px);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-left: 22px;
+        }
+
+        /* ==================== Horizontal Rule ==================== */
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: var(--space-xl) 0;
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Mobile Optimizations ==================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .header {
+                gap: 12px;
+                margin-bottom: var(--space-lg);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                margin: var(--space-md) 0;
+                border-radius: 8px;
+            }
+
+            .hero-caption {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+
+            .section-header {
+                font-size: 18px;
+                margin-top: var(--space-lg);
+            }
+
+            .article {
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==================== Print Styles ==================== */
+        @media print {
+            body {
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .hero-image {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .article {
+                background: transparent;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo">
+                <img src="../img/AIGC_logo.png" alt="AIGC日报 Logo">
+            </div>
+            <div class="header-text">
+                <h1>两克伴AIGC日报</h1>
+                <div class="date">2026-12-31 星期四</div>
+            </div>
+        </header>
+<!-- Content Sections -->
+                <section class="section">
+            <h2 class="section-header">📰 行业动态</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" target="_blank" rel="noopener noreferrer">谷歌 Gemini AI 代码安全事件正由美国联邦调查局（FBI）调查</a>
+                    </div>
+                </div>
+                <p class="article-summary">FBI正调查谷歌Gemini模型代码遭窃攻击，两款最新模型源代码被黑客盗走。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://cio.eletsonline.com/artificial-intelligence/ai-startup-funding-2026/77493" target="_blank" rel="noopener noreferrer">印度 AI 初创企业融资：2026 年达 30.1 亿美元</a>
+                    </div>
+                </div>
+                <p class="article-summary">数据显示，2026年印度AI初创企业融资总额达30.1亿美元，早期投资同比增长34%。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🔥 今日焦点</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://thesequence.substack.com/p/the-sequence-learning-loop-issue-b37" target="_blank" rel="noopener noreferrer">序列学习循环——第1003期：上周人工智能：零片拼图</a>
+                    </div>
+                </div>
+                <p class="article-summary">The Sequence 最新一期把过去一周的 AI 进展串成一张“完成度”拼图：一边是 Claude 5.6、OpenAI Voyager、GPT-Ada、INTELLECT-4 等模型与智能体继续向前，另一边是 7700 万行 Lean 代码这一惊人量级。真正值得盯住的，不只是榜单又涨了多少，而是模型如何判断自己已经把任务做完。<br><br>过去我们看 Agent，常盯着它能否调用工具、跑完流程；现在更棘手的是“何时收手”。任务没有清晰终点、验证器又不够可靠时，模型可能过早宣布完成，也可能无限循环。Claude 5.6 与 Voyager 等案例，把这个过去常被忽略的工程问题推到了台前。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/" target="_blank" rel="noopener noreferrer">AI 智能体如何改变医疗保健行业｜Dhruv Parthasarathy，Commure</a>
+                    </div>
+                </div>
+                <p class="article-summary">Latent Space 与 Commure 的 Dhruv Parthasarathy 把视线从“AI 能不能看诊”转向了更早、也更琐碎的一环：医院账单。General Catalyst 买下一家规模达 5.15 亿美元的医院系统，并将其当作试验场，AI agents 正接手编码、理赔、催收等高频流程；保险公司也没有旁观，而是部署自己的 Agent 与之博弈。<br><br>这场变化的重要性在于，医疗 AI 的落地不再只取决于临床准确率，而取决于它能否接入复杂的支付系统、处理合规边界，并与另一套自动化系统谈判。医院若少打电话、少返工，患者等待和运营成本都可能随之下降；但每一次自动决策，也会把原本由人承担的审核压力转移到系统里。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📚 深度长文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to" target="_blank" rel="noopener noreferrer">DoorDash 如何使用 Transformer 决定门店的展示优先顺序</a>
+                    </div>
+                </div>
+                <p class="article-summary">DoorDash 的首页不是简单的“热门门店榜”：用户每次打开应用，平台都要在海量门店、个性化信号与实时业务约束之间，决定最先展示谁。这篇文章拆解 DoorDash 如何把 Transformer 真正用于 homepage store ranking，而不只停留在“把传统推荐系统换成大模型”的泛泛设想。<br><br>价值在于，它把问题还原成一个有反馈回路的决策系统：用户行为怎样成为序列表示，Transformer 怎样捕捉跨次交互与上下文，线上服务又如何处理延迟、吞吐与排序一致性。对正在做 Agent 的读者，这也很关键——Agent 最终不是靠一句漂亮提示词行动，而是要嵌入检索、排序、工具调用与业务约束这套系统工程中。读完能更清楚地区分“模型更聪明”和“决策系统更会排序”的增益。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/" target="_blank" rel="noopener noreferrer">未来的职业名称：神经植入物训练师</a>
+                    </div>
+                </div>
+                <p class="article-summary">这篇文章从一个极具体的新职业切入：当 ALS 患者 Casey Harrell 植入脑机接口后，Nicholas Card 如何通过 84 次训练，教系统把神经活动映射成语言。表面上，这是医疗神经假体的训练纪实；更深的问题是，当机器越来越会执行，身体、意图与照护者之间的人机协作该由谁设计。<br><br>文章避开“Neural implant 只是读取大脑”的简化叙事，转而呈现训练师如何观察反馈、识别偏差、建立信任，以及技术如何重新定义专业劳动。对 AI Agent 爱好者，它提供了一个重要的反向尺度：Agent 可以规划、调用工具、持续行动，却不等于已经理解人的意图；真正可靠的人机系统，仍需要长期反馈、情境解释和明确的责任边界。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">📄 重点论文</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="http://arxiv.org/abs/2612.47006v1" target="_blank" rel="noopener noreferrer">MemResidue：测量演化中智能体记忆的风险传播</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出“记忆残留”（memory residue）概念与MemResidue Test，通过答案、执行两类三阶段任务，在首轮后隐藏风险来源，并成对比较保留或移除生成记忆载体的分支；实验覆盖18个模型，用于追踪安全结果背后的记忆风险传播。<br><br>**与AI Agent的关联**: 直接面向拥有持久记忆的自主智能体，揭示风险如何经记忆更新和后续检索跨任务残留，可指导记忆清理、来源追踪、回滚及长期运行安全评测。</p>
+            </article>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="http://arxiv.org/abs/2612.46990v1" target="_blank" rel="noopener noreferrer">隐藏在图像中：智能体能通过图像秘密通信吗？</a>
+                    </div>
+                </div>
+                <p class="article-summary">**核心贡献**: 提出面向视觉语言智能体的隐式图像通信测试：发送者将自然短语或随机字符串隐藏进SVG绘图，可在自由选择或指定编码类型下完成，并附编码说明；接收者解释图像，以检验无预约定协议时能否形成可复用的秘密通信通道。<br><br>**与AI Agent的关联**: 直接研究多智能体系统中的非显式协调，揭示VLM智能体自主发现、解释和复用视觉编码的可能性，对隐蔽信道检测、提示注入防护及受控协作机制设计具有价值。</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-header">🛠 开源项目推荐</h2>
+            <article class="article">
+                <div class="article-title-wrapper">
+                    <span class="article-icon">🔸</span>
+                    <div class="article-title">
+                        <a href="https://github.com/daugf2527/maiyulao-cad" target="_blank" rel="noopener noreferrer">daugf2527/maiyulao-cad</a>
+                    </div>
+                </div>
+                <p class="article-summary">项目简介：Maiyulao CAD（卖鱼佬看图王）: AI画CAD图·DeepSeek画CAD·不装AutoCAD/天正看DWG·焊点图·一句话生成户型图·DWG批量转PDF·自动算量·AI审图查假尺寸 | Let any AI read, draw &amp; measure DWG/DXF, text to CAD, DWG MCP, quantity takeoff. Free, local, Mac/Win/Linux/Android | QQ群450053762<br><br>代码许可证：AGPL-3.0</p>
+            </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>本资讯由两克伴AI助手自动生成，聚焦 AI Agent领域最新动态</p>
+            <p style="margin-top: 8px;">生成时间：2026-12-31 07:07:45</p>
+        </footer>
+    </div>
+</body>
+
+</html>
